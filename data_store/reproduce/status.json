@@ -1,12 +1,12 @@
 {
  "schema": "reproduce_status/1",
- "commit": "785aaa05882a36757cc7c5c8010f6f19f5ae15d5",
- "run_url": "https://github.com/navnoorthapar/vol-system-dashboard/actions/runs/45241617977",
- "finished_utc": "2026-11-23T18:46:37+00:00",
+ "commit": "f3c290bae5e078108112c6bbe06756efc3b3dfa6",
+ "run_url": "https://github.com/navnoorthapar/vol-system-dashboard/actions/runs/46498347469",
+ "finished_utc": "2026-11-30T19:45:22+00:00",
  "full": false,
- "n_checks": 28,
+ "n_checks": 31,
  "n_ok": 11,
- "n_exact": 4,
+ "n_exact": 6,
  "max_deviation": 13.274624512724209,
  "max_deviation_artifact": "calibration-2026-10-26: data_store/calibrations/joint_cal_2026-10-26.pkl",
  "failed": [
@@ -191,6 +191,30 @@
   },
   {
    "artifact": "calibration-2026-11-19: data_store/calibrations/joint_cal_2026-11-19.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-23: data_store/calibrations/joint_cal_2026-11-23.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-24: data_store/calibrations/joint_cal_2026-11-24.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-27: data_store/calibrations/joint_cal_2026-11-27.pkl",
    "deviation": 0.0,
    "tolerance": 1e-06,
    "problems": [
