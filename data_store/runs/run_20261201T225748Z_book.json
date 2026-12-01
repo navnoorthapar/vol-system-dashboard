@@ -1,0 +1,95 @@
+{
+  "artifacts": {},
+  "backfill": {
+    "deferred": [],
+    "rebuilt": {}
+  },
+  "calibration": {
+    "chain": {
+      "n_clean": null,
+      "n_expiries_with_carry": null,
+      "n_listed": 52,
+      "n_near_atm": 1370,
+      "n_raw": 7813,
+      "n_two_sided": 335,
+      "near_atm_two_sided_share": 0.0,
+      "quote_time": null,
+      "symbol": "^SPX",
+      "t_origin": "2026-12-01T16:00:00-05:00",
+      "t_origin_basis": "session close 16:00 ET"
+    },
+    "reason": "SPX book has no live two-sided quotes: 0% of 1370 near-ATM lines (|K/S-1|<3%) are two-sided (< 80%)",
+    "session": "2026-12-01",
+    "status": "skipped"
+  },
+  "capture": {
+    "captures": {
+      "SPX": {
+        "reason": "HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json",
+        "status": "failed"
+      },
+      "VIX": {
+        "reason": "HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json",
+        "status": "failed"
+      }
+    },
+    "reason": "SPX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json); VIX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json)",
+    "session": "2026-12-01",
+    "status": "failed"
+  },
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-12-01",
+  "forward_ledger": {
+    "book": null,
+    "file": null,
+    "reason": "no captured book of the session is usable: yahoo: not a live book (0% of near-ATM lines two-sided)",
+    "status": "no_live_book"
+  },
+  "freeze": {
+    "ok": true,
+    "reason": "ok"
+  },
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "46764929212",
+    "sha": "52cffed502939ec22099d2f9eb00a226773ccd72"
+  },
+  "headline_calibration": {
+    "age_sessions": 2,
+    "session": "2026-11-27"
+  },
+  "publish_blockers": [],
+  "publishable": true,
+  "run_utc": "2026-12-01T22:57:48+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-12-01",
+  "slot": "book",
+  "steps": [
+    "market",
+    "capture",
+    "calibrate",
+    "freeze"
+  ],
+  "timings_s": {
+    "backfill": 0.1,
+    "calibrate": 3.2,
+    "capture": 0.2,
+    "forward_ledger": 0.1,
+    "freeze": 19.3,
+    "market": 3.5,
+    "persist": 0.2,
+    "restore": 6.1,
+    "total": 34.0
+  },
+  "warnings": [
+    "Cboe chain capture failed: SPX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json); VIX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json)",
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)",
+    "treasury daily_treasury_bill_rates 2026: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv; treasury daily_treasury_yield_curve 2026: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+    "calibration skipped: SPX book has no live two-sided quotes: 0% of 1370 near-ATM lines (|K/S-1|<3%) are two-sided (< 80%)",
+    "forward ledger for 2026-12-01 not recorded: no captured book of the session is usable: yahoo: not a live book (0% of near-ATM lines two-sided)"
+  ]
+}
