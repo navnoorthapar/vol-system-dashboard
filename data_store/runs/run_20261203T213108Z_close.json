@@ -1,0 +1,44 @@
+{
+  "artifacts": {},
+  "backfill": null,
+  "calibration": null,
+  "capture": null,
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-12-03",
+  "forward_ledger": null,
+  "freeze": null,
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "47207255026",
+    "sha": "aafa08995dd33e48307a5020d61626a02613d3b8"
+  },
+  "headline_calibration": {
+    "age_sessions": 1,
+    "session": "2026-12-02"
+  },
+  "publish_blockers": [],
+  "publishable": false,
+  "run_utc": "2026-12-03T21:31:08+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-12-03",
+  "slot": "close",
+  "steps": [
+    "market",
+    "labels"
+  ],
+  "timings_s": {
+    "labels": 1.2,
+    "market": 3.0,
+    "persist": 0.2,
+    "restore": 4.9,
+    "total": 10.2
+  },
+  "warnings": [
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)",
+    "treasury daily_treasury_bill_rates 2026: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv; treasury daily_treasury_yield_curve 2026: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+  ]
+}
