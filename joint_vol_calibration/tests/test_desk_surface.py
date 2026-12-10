@@ -418,7 +418,11 @@ def test_vix_terms_are_the_headline_methods_and_the_split_adds_up_to_the_gap(ses
             assert (r["truncation"], r["unexplained"]) == (None, None)
             continue
         assert (r["truncation"], r["unexplained"]) == (-ga["truncation_pts"], -ga["residual_pts"])
-        assert r["truncation"] + r["unexplained"] == pytest.approx(r["gap"], abs=1e-9)
+        # The report stores each of the three to 10 significant digits, so the
+        # sum is exact only to ~1e-9 of the largest: a 13.8-point gap (the
+        # simulated next session) misses by 6e-9 with a flat 1e-9 tolerance.
+        scale = max(1.0, abs(r["gap"]), abs(r["truncation"]), abs(r["unexplained"]))
+        assert r["truncation"] + r["unexplained"] == pytest.approx(r["gap"], abs=2e-9 * scale)
         assert r["far_wing"] == ga["far_wing_market_minus_model_pts"]
 
 
