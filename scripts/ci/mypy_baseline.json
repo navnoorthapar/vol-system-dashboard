@@ -77,10 +77,11 @@
    "return-value": 1
   },
   "joint_vol_calibration/models/nn_pricer.py": {
-   "arg-type": 5,
-   "assignment": 1,
+   "arg-type": 7,
+   "assignment": 2,
    "dict-item": 3,
    "index": 1,
+   "operator": 4,
    "var-annotated": 1
   },
   "joint_vol_calibration/models/pdv.py": {
@@ -156,6 +157,6 @@
   }
  },
  "tool": "mypy",
- "total": 359,
+ "total": 366,
  "version": "mypy 2.4.1 (compiled: yes)"
 }
