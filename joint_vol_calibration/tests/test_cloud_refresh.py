@@ -932,6 +932,42 @@ def test_a_surface_written_under_an_older_method_is_rebuilt(env, monkeypatch):
     assert env.artifact_gaps(None) == {}
 
 
+def test_a_surface_whose_official_close_was_revised_is_rebuilt(env, monkeypatch):
+    """Cboe revised the 2026-11-27 and 2026-12-02 VIX closes (23.81 -> 23.76,
+    18.38 -> 18.21) after their surface reports were built. Nothing rebuilt
+    them, so the Surface page kept the old close, the recompute audit (which
+    reads the DB) disagreed and the presentation gate failed every run. A
+    current-version report whose stored official close is no longer the DB's
+    close is now a 'surface' gap; a matching one, one the DB has no close for,
+    and one whose DB read raises are not."""
+    from joint_vol_calibration.surface import report
+    from joint_vol_calibration.surface import vix as vx
+    cur = report.REPORT_VERSION
+    revised, same, unknown = "2026-09-17", "2026-09-18", "2026-09-21"
+    monkeypatch.setattr(env, "accepted_sessions",
+                        lambda: {s: f"joint_cal_{s}.pkl" for s in (revised, same, unknown)})
+    stored = {revised: 23.81, same: 18.46, unknown: 20.00}
+    for s_, close in stored.items():
+        _committed_surface(env, s_, cur)
+        p_ = env.DATA / "surface" / s_ / "vix_replication.json"
+        doc = json.loads(p_.read_text())
+        doc["indices"] = {"VIX": {"official": {"close": close, "source": "cboe"}},
+                          "VIX3M": {"official": {"close": 21.0, "source": "cboe"}}}
+        p_.write_text(json.dumps(doc))
+    db_now = {revised: {"VIX": {"close": 23.76}, "VIX3M": {"close": 21.0}},
+              same: {"VIX": {"close": 18.46}, "VIX3M": {"close": 21.004}},   # rounding noise
+              unknown: {}}
+    monkeypatch.setattr(vx, "official_closes", lambda s_: db_now[s_])
+    assert env._official_closes_changed(revised, json.loads(
+        (env.DATA / "surface" / revised / "vix_replication.json").read_text())) == ["VIX 23.81 -> 23.76"]
+    assert env.artifact_gaps(None) == {revised: ["surface"]}
+
+    def boom(s_):
+        raise OSError("no database")
+    monkeypatch.setattr(vx, "official_closes", boom)
+    assert env.artifact_gaps(None) == {}                        # cannot compare: left alone
+
+
 def test_a_captured_session_without_an_accepted_fit_gets_its_surface(env, monkeypatch):
     """CITSEC-05: the surface was built only after an accepted Heston fit, so a
     session with a full Cboe book and a rejected (or no) fit had none. Now a

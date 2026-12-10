@@ -242,10 +242,13 @@ def test_the_analytic_svi_atm_skew_equals_a_finite_difference_on_every_slice(ses
 
 
 # the slopes verified when the panel was specified (B2 labelled the all-expiry
-# eSSVI values 'T >= 30 d'): all expiries, then T >= 30 d with its expiry count
+# eSSVI values 'T >= 30 d'): all expiries, then T >= 30 d with its expiry count.
+# 2026-03-27's SVI-cal all-expiry slope is the value of its report_version 6
+# rebuild (the backfill of 2026-11-20 refitted the session under the new method:
+# -0.315 -> -0.318); the other three figures and every other session held.
 SLOPES = {
     "2026-03-24": (-0.409, -0.439, -0.465, -0.493, 27),
-    "2026-03-27": (-0.315, -0.358, -0.427, -0.441, 25),
+    "2026-03-27": (-0.318, -0.358, -0.427, -0.441, 25),
     "2026-05-29": (-0.336, -0.392, -0.310, -0.415, 26),
     "2026-06-18": (-0.357, -0.422, -0.325, -0.454, 27),
     "2026-10-16": (-0.450, -0.557, -0.467, -0.583, 13),

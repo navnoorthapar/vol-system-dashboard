@@ -1055,10 +1055,50 @@ def _artifact_source(path: pathlib.Path, key: bytes) -> "str | None":
         return None
 
 
+# How far a VIX-family close stored in a surface report may sit from the market
+# DB's close of the same session before the report counts as stale (closes print
+# to the cent, so anything above rounding noise is a different print).
+OFFICIAL_CLOSE_TOL = 0.005
+
+
+def _official_closes_changed(sess: str, vix_doc: dict) -> list[str]:
+    """The VIX-family indices whose official close stored in a session's
+    vix_replication.json differs from the market DB's close of that session now.
+
+    The report records the closes the DB held when it was built. Cboe revises
+    its published closes (the 2026-11-27 VIX close went from 23.81 to 23.76 and
+    the 2026-12-02 one from 18.38 to 18.21 between the 2026-12-05 and 2026-12-08
+    runs), and a provisional Yahoo row is replaced by Cboe's print a slot later.
+    Nothing rebuilt the report, so the Surface page's 'VIX rep. − close' and
+    'VIX-term ATM / VIX' columns kept the old close, the recompute audit (which
+    reads the DB) disagreed, and the presentation gate failed every run from
+    then on. Only indices with a close on both sides are compared: a DB without
+    the session (not restored) says nothing about the report."""
+    from joint_vol_calibration.surface import vix as vx
+    stored = {name: (row.get("official") or {}).get("close")
+              for name, row in (vix_doc.get("indices") or {}).items() if isinstance(row, dict)}
+    stored = {k: v for k, v in stored.items() if isinstance(v, (int, float))}
+    if not stored:
+        return []
+    try:
+        now = vx.official_closes(sess)
+    except Exception as e:  # noqa: BLE001 (a DB that cannot answer is no reason to rebuild; logged)
+        log.info("  %s: official closes not readable (%s: %s)", sess, type(e).__name__, e)
+        return []
+    out = []
+    for name, close in sorted(stored.items()):
+        cur = (now.get(name) or {}).get("close")
+        if isinstance(cur, (int, float)) and abs(float(cur) - float(close)) > OFFICIAL_CLOSE_TOL:
+            out.append(f"{name} {float(close):.2f} -> {float(cur):.2f}")
+    return out
+
+
 def _stale_surface(sess: str) -> bool:
     """True when data_store/surface/<sess>/ was written under an older method
     than surface.report.REPORT_VERSION (or its surface.json or
-    vix_replication.json cannot be read): the backfill rebuilds it."""
+    vix_replication.json cannot be read), or when an official VIX-family close
+    it stored is no longer the market DB's close of that session
+    (_official_closes_changed): the backfill rebuilds it."""
     from joint_vol_calibration.surface import report
     for name in ("surface.json", "vix_replication.json"):
         try:
@@ -1067,6 +1107,12 @@ def _stale_surface(sess: str) -> bool:
             return True
         if report.stored_report_version(doc) < report.REPORT_VERSION:
             return True
+        if name == "vix_replication.json" and isinstance(doc, dict):
+            changed = _official_closes_changed(sess, doc)
+            if changed:
+                log.info("  %s: official close revised since its surface report (%s)",
+                         sess, ", ".join(changed))
+                return True
     return False
 
 
@@ -1078,7 +1124,9 @@ def artifact_gaps(headline_path: "str | None") -> dict:
                    does not list <s>, or its surface.json / vix_replication.json
                    was written under an older report_version than
                    surface.report.REPORT_VERSION (a method change: the
-                   backfill rebuilds the committed record over its next runs)
+                   backfill rebuilds the committed record over its next runs),
+                   or a VIX-family close it stored is no longer the DB's close
+                   of the session (a Cboe revision: _official_closes_changed)
       diagnostics  data_store/calibrations/diagnostics/<s>.json missing
       greeks,      (the headline session) the parquet is missing, unreadable,
       scenario     or its provenance names another calibration than the

@@ -9962,14 +9962,17 @@ def test_quote_inspector_formulas_reproduce_the_residual_table(dash, pages):
 
 def test_quote_inspector_footnote_names_the_chain_and_its_quote_time(dash, pages):
     """The tooltip's footnote is the chain's own source and quote time (surface.json),
-    'Yahoo close, no quote time' for a Yahoo snapshot without one. Each smile's chain
+    'Yahoo close, no quote time' for a Yahoo snapshot without one and without a fetch
+    instant (a download with fetched_at is named a download, chain_provenance). Each smile's chain
     is its page's: the newest surface session's on Surface, the headline fit's on
     Calibration (a newer session without a fit has another book and quote time)."""
     for route, spec in _smile_specs(pages):
         sj = json.loads((_smile_chain(dash, route) / "surface.json").read_text())
         want = dash.quote_source_note(sj)
         inp = sj.get("inputs") or {}
-        if str(inp.get("source")).lower() in ("yfinance", "yahoo") and not inp.get("quote_time"):
+        uni = sj.get("universe") or {}
+        if (str(inp.get("source")).lower() in ("yfinance", "yahoo") and not inp.get("quote_time")
+                and not (inp.get("fetched_at") or uni.get("fetched_at"))):
             assert want == "Yahoo close, no quote time"
         assert spec["quotes"]["source"] == want, route
     assert dash.quote_source_note({"inputs": {"source": "cboe", "quote_time": "2026-10-16T15:45:00"}}) \
