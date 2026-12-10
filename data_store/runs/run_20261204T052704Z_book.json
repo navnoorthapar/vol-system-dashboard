@@ -1,0 +1,80 @@
+{
+  "artifacts": {},
+  "backfill": {
+    "deferred": [],
+    "rebuilt": {}
+  },
+  "calibration": {
+    "chain": {},
+    "reason": "calibration for session 2026-12-03 already exists",
+    "session": "2026-12-03",
+    "status": "exists"
+  },
+  "capture": {
+    "captures": {
+      "SPX": {
+        "reason": "HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json",
+        "status": "failed"
+      },
+      "VIX": {
+        "reason": "HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json",
+        "status": "failed"
+      }
+    },
+    "reason": "SPX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json); VIX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json)",
+    "session": "2026-12-03",
+    "status": "failed"
+  },
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-12-03",
+  "forward_ledger": {
+    "book": null,
+    "file": "ledger_2026-12-03.json",
+    "reason": "a ledger for 2026-12-03 is already registered",
+    "status": "exists"
+  },
+  "freeze": {
+    "ok": true,
+    "reason": "ok"
+  },
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "47273827272",
+    "sha": "81aaf237c87fd10cc47d81856762d31238857a01"
+  },
+  "headline_calibration": {
+    "age_sessions": 0,
+    "session": "2026-12-03"
+  },
+  "publish_blockers": [],
+  "publishable": true,
+  "run_utc": "2026-12-04T05:27:04+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-12-03",
+  "slot": "book",
+  "steps": [
+    "market",
+    "capture",
+    "calibrate",
+    "freeze"
+  ],
+  "timings_s": {
+    "backfill": 0.1,
+    "calibrate": 0.4,
+    "capture": 0.2,
+    "forward_ledger": 0.0,
+    "freeze": 16.1,
+    "market": 2.5,
+    "persist": 0.2,
+    "restore": 5.3,
+    "total": 25.9
+  },
+  "warnings": [
+    "Cboe chain capture failed: SPX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json); VIX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json)",
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)"
+  ]
+}

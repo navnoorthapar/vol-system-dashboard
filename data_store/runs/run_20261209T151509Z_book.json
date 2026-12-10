@@ -1,0 +1,72 @@
+{
+  "artifacts": {},
+  "backfill": {
+    "deferred": [],
+    "rebuilt": {}
+  },
+  "calibration": {
+    "chain": {},
+    "reason": "the live option book at 2026-12-09 10:15 ET holds session 2026-12-09's quotes, not the last closed session 2026-12-08: refusing to store them as 2026-12-08 (calibrate after the 16:15 ET cutoff)",
+    "session": "2026-12-08",
+    "status": "skipped"
+  },
+  "capture": {
+    "captures": {},
+    "reason": "the live option book at 2026-12-09 10:15 ET holds session 2026-12-09's quotes, not the last closed session 2026-12-08: refusing to store them as 2026-12-08 (calibrate after the 16:15 ET cutoff)",
+    "session": "2026-12-08",
+    "status": "skipped"
+  },
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-12-08",
+  "forward_ledger": {
+    "book": null,
+    "file": null,
+    "reason": "no Cboe capture or Yahoo chain of 2026-12-08 in this run",
+    "status": "no_live_book"
+  },
+  "freeze": {
+    "ok": true,
+    "reason": "ok"
+  },
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "48333662849",
+    "sha": "2d380cac104e51c42465c7c0458d335ed63f4fba"
+  },
+  "headline_calibration": {
+    "age_sessions": 1,
+    "session": "2026-12-07"
+  },
+  "publish_blockers": [],
+  "publishable": true,
+  "run_utc": "2026-12-09T15:15:09+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-12-08",
+  "slot": "book",
+  "steps": [
+    "market",
+    "capture",
+    "calibrate",
+    "freeze"
+  ],
+  "timings_s": {
+    "backfill": 0.1,
+    "calibrate": 0.5,
+    "capture": 0.0,
+    "forward_ledger": 0.1,
+    "freeze": 20.3,
+    "market": 2.8,
+    "persist": 0.2,
+    "restore": 6.9,
+    "total": 32.0
+  },
+  "warnings": [
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)",
+    "calibration skipped: the live option book at 2026-12-09 10:15 ET holds session 2026-12-09's quotes, not the last closed session 2026-12-08: refusing to store them as 2026-12-08 (calibrate after the 16:15 ET cutoff)",
+    "forward ledger for 2026-12-08 not recorded: no Cboe capture or Yahoo chain of 2026-12-08 in this run"
+  ]
+}

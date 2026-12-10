@@ -8722,7 +8722,11 @@ def test_the_surface_history_gives_the_run_records_reason_for_a_session_without_
     says the gate rejected the newest session's fit, it names that session and the
     recorded reason."""
     data, newest = no_fit["data"], no_fit["session"]
-    rec = json.loads(next((data / "runs").glob(f"run_{newest.replace('-', '')}T*_book.json")).read_text())
+    # the record _no_fit_store wrote, by its own name: a glob of the session's date also
+    # matches the bot's book-slot records of the session before it, named by the UTC
+    # instant they ran (on the newest session's date), in whatever order the directory lists
+    rec = json.loads((data / "runs" / f"run_{newest.replace('-', '')}T235959Z_book.json").read_text())
+    assert rec["calibration"]["session"] == newest
     why = rec["calibration"]["reason"].rstrip(".")
     note = re.search(r'id="surface-history".*?<p class="note">(.*?)</p>', no_fit["/surface"], re.DOTALL)
     text = _visible_text("<body>" + note.group(1))
@@ -10901,9 +10905,12 @@ def _check_quote_footnotes(dash, pages: dict, chain_dirs: dict[str, Path]) -> in
     (``chain_dirs``: the surface session directory each route's smiles are drawn from):
     quote_source_note of its surface.json. A Yahoo chain without a quote time is a
     download named by its fetch time when the record holds one (every bot chain since
-    QUANT-01), and 'Yahoo close, no quote time' only when it holds none (the C23 close
-    snapshots). Returns the number of smiles checked."""
+    QUANT-01; fetched_at from universe when inputs lacks it, chain_provenance), and
+    'Yahoo close, no quote time' only when it holds none (the C23 close snapshots).
+    Returns the number of smiles checked."""
     n = 0
+    # the raw specs (not _smile_specs): the footnote needs no quotes, and a chain view's
+    # book data files are not the active app's
     for route, spec in [("/surface", _raw_specs(pages["/surface"])["chart-slices"])] + [
             ("/calibration", s) for cid, s in _raw_specs(pages["/calibration"]).items()
             if cid.startswith("chart-smile-") and s.get("quotes")]:

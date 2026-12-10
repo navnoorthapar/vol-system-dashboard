@@ -76,35 +76,33 @@ def gated():
 
 
 @pytest.fixture(scope="module")
-def record_db(tmp_path_factory):
-    """A scratch copy of the SQLite cache with the committed record's VX
-    settlements (the data_store/market partitions) upserted into it, as
-    app.record_db, freeze_site and the daily job load them before they read it.
-    The job never commits data_store/vol_system.db (a rebuildable cache), so the
-    tracked file lags the record: a fit of a session after the cache's last VX
-    date was scored on settlements the cache does not hold."""
+def record_db(tmp_path_factory) -> Path:
+    """A copy of the checkout's database with the committed market record upserted
+    into it, as the daily job and app.record_db read it. The tracked
+    data_store/vol_system.db is a cache the bot never commits: a fit the bot
+    accepted (2026-10-30 on) has its VX settlements in data_store/market/
+    vix_futures_daily but not in the cache, so its leg read None from the cache."""
     import shutil
 
     from joint_vol_calibration.data import database as dbm
-
-    copy = tmp_path_factory.mktemp("record_db") / "vol_system.db"
-    shutil.copy2(DB, copy)
-    saved = dbm.DB_PATH
-    dbm.DB_PATH = copy
+    dst = tmp_path_factory.mktemp("record_db") / "vol_system.db"
+    shutil.copy2(DB, dst)
+    mp = pytest.MonkeyPatch()
+    mp.setattr(dbm, "DB_PATH", dst)
     try:
         dbm.import_market_partitions(ROOT / "data_store" / "market", tables=["vix_futures_daily"])
     finally:
-        dbm.DB_PATH = saved
-    return copy
+        mp.undo()
+    return dst
 
 
 def test_vx_leg_reproduces_each_fits_recorded_out_of_sample_rmse(gated, record_db):
     """Acceptance 1: for every gated fit that recorded a VX score, the model curve
     recomputed from its parameters against the stored settlements of its own
-    session (the committed record, as the pages read it: record_db) gives
-    losses.vx_futures_rmse_oos to 1e-6. A fit that recorded none ran before its
-    session's settlements were stored; once the daily job stores them
-    (FUND_GRADE_PLAN 1.12) its leg is drawn from them, as Calibration says."""
+    session gives losses.vx_futures_rmse_oos to 1e-6. A fit that recorded none
+    ran before its session's settlements were stored; once the daily job stores
+    them (FUND_GRADE_PLAN 1.12) its leg is drawn from them, as Calibration says.
+    Read from the committed record (record_db), not the checkout's cache."""
     con = sqlite3.connect(f"file:{record_db}?mode=ro", uri=True)
     checked = 0
     for session, cal in gated:

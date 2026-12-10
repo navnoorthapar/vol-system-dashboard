@@ -110,7 +110,10 @@ SCHEMA_VERSION = 1
 #      recorded as calculation_time_basis; that is Cboe's own timing rule, so
 #      it is no longer a listed departure, and its comparison with the Cboe
 #      print (cboe_close_ny) is a gap note
-#   6  plan 0.8: a session with a stored closing book (the close slot's, its
+#   6  a Cboe book's lines of a root with no known settlement (SPXO, from
+#      2026-11-09) are dropped, so each strike has one quote
+#      (see quotes' capture mapping)
+#   7  plan 0.8: a session with a stored closing book (the close slot's, its
 #      quotes the ones standing at the close the official VIX-family closes are
 #      computed at) is built from it, not from its later overnight book, so its
 #      replication gap is a same-instant comparison; a session built from an
@@ -121,14 +124,14 @@ SCHEMA_VERSION = 1
 #      the session's stored closing books; none stored because the close slot
 #      did not store the one it fetched: inputs.closing_book_refusal, the
 #      reason its run record gives)
-#   7  the overnight note's reason when no closing book is stored states only
+#   8  the overnight note's reason when no closing book is stored states only
 #      what the close slot's run records hold (inputs.closing_book_run): the
 #      slot captured the book but it was not kept, it stored none because the
 #      feed showed another book, it ran without capturing books (before it
 #      captured closing books), or no run of it is recorded for the session
-#      (it did not exist yet); version 6 gave one reason for all of them, a
+#      (it did not exist yet); version 7 gave one reason for all of them, a
 #      claim about the feed's hours that is not observed
-REPORT_VERSION = 7
+REPORT_VERSION = 8
 SURFACE_DIR = DATA_DIR / "surface"
 
 

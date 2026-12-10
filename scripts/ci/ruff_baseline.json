@@ -465,5 +465,5 @@
  },
  "tool": "ruff",
  "total": 1293,
- "version": "ruff 0.17.1"
+ "version": "ruff 0.17.6"
 }

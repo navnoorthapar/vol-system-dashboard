@@ -1,10 +1,10 @@
 {
  "schema": "reproduce_status/1",
- "commit": "4909017938fa7cb184543d374a6a640edf753d26",
- "run_url": "https://github.com/navnoorthapar/vol-system-dashboard/actions/runs/41482739304",
- "finished_utc": "2026-11-02T16:36:01+00:00",
+ "commit": "a855c92d624dec39d599fb93f3328298fdf8005c",
+ "run_url": "https://github.com/navnoorthapar/vol-system-dashboard/actions/runs/47908725658",
+ "finished_utc": "2026-12-07T20:16:01+00:00",
  "full": false,
- "n_checks": 16,
+ "n_checks": 33,
  "n_ok": 11,
  "n_exact": 6,
  "max_deviation": 13.274624512724209,
@@ -95,6 +95,142 @@
   },
   {
    "artifact": "calibration-2026-10-30: data_store/calibrations/joint_cal_2026-10-30.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-02: data_store/calibrations/joint_cal_2026-11-02.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-03: data_store/calibrations/joint_cal_2026-11-03.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-04: data_store/calibrations/joint_cal_2026-11-04.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-05: data_store/calibrations/joint_cal_2026-11-05.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-09: data_store/calibrations/joint_cal_2026-11-09.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-10: data_store/calibrations/joint_cal_2026-11-10.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-11: data_store/calibrations/joint_cal_2026-11-11.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-12: data_store/calibrations/joint_cal_2026-11-12.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-16: data_store/calibrations/joint_cal_2026-11-16.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-17: data_store/calibrations/joint_cal_2026-11-17.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-18: data_store/calibrations/joint_cal_2026-11-18.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-19: data_store/calibrations/joint_cal_2026-11-19.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-23: data_store/calibrations/joint_cal_2026-11-23.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-24: data_store/calibrations/joint_cal_2026-11-24.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-11-27: data_store/calibrations/joint_cal_2026-11-27.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-12-02: data_store/calibrations/joint_cal_2026-12-02.pkl",
+   "deviation": 0.0,
+   "tolerance": 1e-06,
+   "problems": [
+    "not regenerated"
+   ]
+  },
+  {
+   "artifact": "calibration-2026-12-03: data_store/calibrations/joint_cal_2026-12-03.pkl",
    "deviation": 0.0,
    "tolerance": 1e-06,
    "problems": [

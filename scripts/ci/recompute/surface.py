@@ -30,6 +30,9 @@ from .chrome import labels as regime_labels
 from .core import DATE, NUM, Audit, Check, norm, numbers_in, rounds_to, text_of
 from .data import Store, chain_short, chain_stamp, chain_words, fit_chain_inputs, sessions_between
 
+# option roots whose settlement Cboe gives (SPX AM, SPXW PM; VIX, VIXW AM)
+KNOWN_ROOTS = frozenset({"SPX", "SPXW", "VIX", "VIXW"})
+
 STALE_WARN = 2                      # the page's amber banner from this age (NYSE sessions) on
 STALE_ERROR = 5                     # ... and the red one
 RESID_RAMP = 5.0                    # the residual heatmaps' colour scale: ±5 half-spreads
@@ -369,8 +372,14 @@ def chain_badge(a: Audit, c: Ctx) -> None:
     if rows_el is not None:
         chain = c.store.root.parent / str(inp.get("chain") or "")
         if inp.get("chain") and chain.is_file():
-            stored = pd.read_parquet(chain, columns=["strike", "quote_time"])
-            a.num(P_HEAD, "chain rows (rows of the stored chain file)", rows_el, float(len(stored)), index=0)
+            stored = pd.read_parquet(chain)
+            # the surface reads the lines of the roots whose settlement is known
+            # (SPX AM, SPXW PM); a root such as SPXO (no settlement, from 2026-11-09)
+            # is left out of the chain
+            if "root" in stored.columns:
+                stored = stored[stored["root"].astype(str).str.strip().str.upper().isin(KNOWN_ROOTS)]
+            a.num(P_HEAD, "chain rows (rows of the stored chain file, roots of known settlement)",
+                  rows_el, float(len(stored)), index=0)
             cq = stored["quote_time"].dropna().astype(str)
             if qt and len(cq):
                 a.equal(P_HEAD, "quote time = the stored chain's", str(qt)[:19].replace("T", " "),
@@ -1591,7 +1600,7 @@ def heston_fit_time_note(a: Audit, c: Ctx, dd: Tag | None) -> None:
     the fit's own record (calibrations/joint_cal_<session>.pkl, chain_diagnostics:
     fetched_at, or quote_time for fits before QUANT-01, which stored the download's
     clock there) and this audit's clock, not copied from scorecard.json. From
-    report_version 6, which writes it, the clause is there exactly when they call for it."""
+    report_version 7, which writes it, the clause is there exactly when they call for it."""
     rel = f"calibrations/joint_cal_{c.session}.pkl"
     diag: dict = {}
     if (c.store.root / rel).is_file():
@@ -2032,12 +2041,12 @@ def deviations(a: Audit, c: Ctx, vix: GapSplit | None, causes: list[str]) -> Non
 
 
 OVERNIGHT_NOTE = "The book is the overnight (Global Trading Hours) book"
-OVERNIGHT_NOTE_VERSION = 6          # the report_version that writes it
-CLOSE_RUN_VERSION = 7               # the report_version whose reason follows the close slot's run records
+OVERNIGHT_NOTE_VERSION = 7          # the report_version that writes it (6 dropped SPXO lines)
+CLOSE_RUN_VERSION = 8               # the report_version whose reason follows the close slot's run records
 # the reason clauses as the producer writes them (report._timing_note), with its straight
 # apostrophes: the page prints the producer's note as written
-# report_version 6's one reason when no closing book was stored and none refused (a
-# claim about the feed's hours that is not observed); version 7 states what the close
+# report_version 7's one reason when no closing book was stored and none refused (a
+# claim about the feed's hours that is not observed); version 8 states what the close
 # slot's run records hold
 OVERNIGHT_WHY_NONE = ("(no closing book of the session is stored: Cboe's delayed feed shows it only until "
                       "Global Trading Hours open at 20:15 ET)")
@@ -2058,7 +2067,7 @@ def overnight_note(a: Audit, c: Ctx, lis: list[Tag]) -> None:
     """FUND_GRADE_PLAN 0.8: the note of a replication built from an overnight book names
     when the book was quoted and how many hours after the session's Cboe close, rebuilt
     from surface.json's record of the chain (its quote time) and this audit's calendar
-    (16:15 ET, 13:15 on an NYSE early close). From report_version 6, which wrote it, the
+    (16:15 ET, 13:15 on an NYSE early close). From report_version 7, which wrote it, the
     note is there exactly when this audit's clock rules make the chain an overnight book, and
     its reason for not using a closing book follows the stored books and the close slot's
     run records."""

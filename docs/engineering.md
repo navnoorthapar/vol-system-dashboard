@@ -143,7 +143,7 @@ Since FUND_GRADE_PLAN 0.6 the `audit` job is a gate (`scripts/ci/pip_audit_gate.
 version (torch as `2.14.0`, so the CPU build is audited too) and fails on any advisory that
 `scripts/ci/pip_audit_allowlist.json` does not cover with a reason and an expiry. Its first run (2026-10-28) found 44
 advisories (43 distinct) in four packages, and its first CI run ten more published since (nine in filelock, one in
-Pillow). The pins were left unchanged (the change added the hashes only). The allowlist now holds 52 entries, one per
+Pillow). The pins were left unchanged (the change added the hashes only). The allowlist then held 52 entries, one per
 advisory, each with its own reason and an expiry, in three packages:
 
 | Package | Locked | Advisories allowed | Fixed in | Why allowed, until |
@@ -152,9 +152,11 @@ advisory, each with its own reason and an expiry, in three packages:
 | filelock | 3.32.3 | 12 (ReadWriteLock, soft and Unix lock files; each needs another local user, a second process on the same soft lock, or Windows) | 4.0.9 and 4.2.1 | torch dependency; nothing here imports it or calls the torch paths that lock files, and CI and the bot run on single-user Linux runners (2026-12-31) |
 | setuptools | 84.0.0 | 1 (GHSA-xmj3-9gf7-h52w, Windows legacy egg install) | 84.1.0 | torch dependency; Linux runners, pip installs (2026-12-31) |
 
-certifi is no longer on it. Its one advisory, PYSEC-2026-4320 in 2026.2.25 (a root whose intermediates were
+certifi had already left it. Its one advisory, PYSEC-2026-4320 in 2026.2.25 (a root whose intermediates were
 compromised), applied to the bot's downloads; it was allowed while the fix was inside the 14-day release cooldown, then
 certifi was bumped to 2026.10.18 on 2026-11-01 (requirements.txt floors it) and the entry removed.
+
+On 2026-12-10 the gate's own run found new filelock and soupsieve advisories the allowlist did not cover; filelock 4.3.0 and soupsieve 4.1.3 fixed them and their entries were removed. The same week's lock recompile (the Dependabot updates) took pillow 13.0.0 and setuptools 84.2.1, which clear every remaining entry, so the allowlist is empty.
 
 ## Licences
 

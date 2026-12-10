@@ -1,0 +1,43 @@
+{
+  "artifacts": {},
+  "backfill": null,
+  "calibration": null,
+  "capture": null,
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-12-08",
+  "forward_ledger": null,
+  "freeze": null,
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "48245752347",
+    "sha": "2306bba8ea6114dc80d0c5845c397e3d9a222e11"
+  },
+  "headline_calibration": {
+    "age_sessions": 1,
+    "session": "2026-12-07"
+  },
+  "publish_blockers": [],
+  "publishable": false,
+  "run_utc": "2026-12-09T06:42:47+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-12-08",
+  "slot": "close",
+  "steps": [
+    "market",
+    "labels"
+  ],
+  "timings_s": {
+    "labels": 1.5,
+    "market": 4.1,
+    "persist": 0.3,
+    "restore": 7.0,
+    "total": 14.0
+  },
+  "warnings": [
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)"
+  ]
+}

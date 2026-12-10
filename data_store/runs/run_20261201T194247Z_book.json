@@ -1,0 +1,73 @@
+{
+  "artifacts": {},
+  "backfill": {
+    "deferred": [],
+    "rebuilt": {}
+  },
+  "calibration": {
+    "chain": {},
+    "reason": "the live option book at 2026-12-01 14:42 ET holds session 2026-12-01's quotes, not the last closed session 2026-11-30: refusing to store them as 2026-11-30 (calibrate after the 16:15 ET cutoff)",
+    "session": "2026-11-30",
+    "status": "skipped"
+  },
+  "capture": {
+    "captures": {},
+    "reason": "the live option book at 2026-12-01 14:42 ET holds session 2026-12-01's quotes, not the last closed session 2026-11-30: refusing to store them as 2026-11-30 (calibrate after the 16:15 ET cutoff)",
+    "session": "2026-11-30",
+    "status": "skipped"
+  },
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-11-30",
+  "forward_ledger": {
+    "book": null,
+    "file": null,
+    "reason": "no Cboe capture or Yahoo chain of 2026-11-30 in this run",
+    "status": "no_live_book"
+  },
+  "freeze": {
+    "ok": true,
+    "reason": "ok"
+  },
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "46729211275",
+    "sha": "dc541aa546ecd356ec0c8d649adf1456e0c9a1d7"
+  },
+  "headline_calibration": {
+    "age_sessions": 1,
+    "session": "2026-11-27"
+  },
+  "publish_blockers": [],
+  "publishable": true,
+  "run_utc": "2026-12-01T19:42:47+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-11-30",
+  "slot": "book",
+  "steps": [
+    "market",
+    "capture",
+    "calibrate",
+    "freeze"
+  ],
+  "timings_s": {
+    "backfill": 0.1,
+    "calibrate": 0.4,
+    "capture": 0.0,
+    "forward_ledger": 0.0,
+    "freeze": 12.2,
+    "market": 3.0,
+    "persist": 0.2,
+    "restore": 3.8,
+    "total": 21.2
+  },
+  "warnings": [
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)",
+    "treasury daily_treasury_bill_rates 2026: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_bill_rates&field_tdr_date_value=2026&page&_format=csv; treasury daily_treasury_yield_curve 2026: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+    "calibration skipped: the live option book at 2026-12-01 14:42 ET holds session 2026-12-01's quotes, not the last closed session 2026-11-30: refusing to store them as 2026-11-30 (calibrate after the 16:15 ET cutoff)",
+    "forward ledger for 2026-11-30 not recorded: no Cboe capture or Yahoo chain of 2026-11-30 in this run"
+  ]
+}

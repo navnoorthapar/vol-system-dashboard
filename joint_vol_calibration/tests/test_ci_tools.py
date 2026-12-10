@@ -1077,7 +1077,7 @@ class TestRecomputeAudit:
         """FUND_GRADE_PLAN 0.8: a replication built from an overnight book says when the
         book was quoted and how many hours after the session's 16:15 ET print. The
         audit rebuilds both from surface.json's quote time and its own calendar, and,
-        from report_version 6, requires the note exactly on an overnight book. Why no
+        from report_version 7, requires the note exactly on an overnight book. Why no
         closing book was used (none stored, or it failed the quote-state gates) was
         copied through; the audit now counts the session's stored closing books by its
         own clock, checks surface.json's closing_books against that count and the
@@ -1100,7 +1100,7 @@ class TestRecomputeAudit:
                     f"{hours} hours after the 16:15 ET print of 2026-10-29 it is compared with: the gap "
                     "mixes the replication’s error with the market’s move overnight.")
 
-        def failed(notes, quote_time="2026-10-30T08:36:08Z", version=6, closing_books=None):
+        def failed(notes, quote_time="2026-10-30T08:36:08Z", version=7, closing_books=None):
             inputs = {"source": "cboe", "quote_time": quote_time, "book_state": "gth",
                       **({"closing_books": closing_books} if closing_books is not None else {})}
             ctx = types.SimpleNamespace(vx={"report_version": version}, session="2026-10-29",
@@ -1118,7 +1118,7 @@ class TestRecomputeAudit:
             "overnight-book note: when the book was quoted (surface.json quote time, ET)"]
         shown = "overnight-book note shown (the chain is an overnight book by this audit's clock)"
         assert failed([]) == [shown]
-        assert failed([], version=5) == []                  # written before the note existed
+        assert failed([], version=6) == []                  # written before the note existed
         # Thu 17:52 ET: the closing book, which has no such note
         assert failed([], quote_time="2026-10-29T21:52:00Z") == []
         assert failed([note("2026-10-29 17:52", "1.6")], quote_time="2026-10-29T21:52:00Z")[0] == shown
@@ -1138,7 +1138,7 @@ class TestRecomputeAudit:
         """FUND_GRADE_PLAN 0.8: the audit's two reasons for building a session from its
         overnight book were written with a typographic apostrophe (Cboe’s, session’s);
         the producer writes a straight one and the page prints its note as written. So
-        the first session built from an overnight book under report_version 6 (any
+        the first session built from an overnight book under report_version 7 (any
         weekday whose close slot stores no closing book) would fail the audit, and with
         it the deploy. The audit is now fed the note report._timing_note writes, by the
         producer's own clock, with no closing book stored and with one stored."""
@@ -1242,9 +1242,9 @@ class TestRecomputeAudit:
         (root / "runs" / "run_a.json").unlink()                      # no record of the refusal
         assert M.closing_book_run(store, session) == "skipped"       # run c: the feed showed another book
         assert failed(None, run="skipped") == []
-        # w5 review, minor 1: report_version 6's timing reason (a claim about the feed's hours
-        # that is not observed) is that version's; from 7 the reason is the run records'
-        assert failed(None, timing, version=6) == []
+        # w5 review, minor 1: report_version 7's timing reason (a claim about the feed's hours
+        # that is not observed) is that version's; from 8 the reason is the run records'
+        assert failed(None, timing, version=7) == []
         assert failed(None, timing, run="skipped") == [reason]
         (root / "runs" / "run_c.json").unlink()
         assert M.closing_book_run(store, session) == "none"
@@ -1303,7 +1303,7 @@ class TestRecomputeAudit:
         row = ("Heston at the stored model_version-2 joint SPX/VIX-index fit. The fit was made on the "
                "Yahoo chain")
 
-        def failed(text, fetched="2026-10-30T08:51:33Z", book=M.BOOK_CLOSING, version=6):
+        def failed(text, fetched="2026-10-30T08:51:33Z", book=M.BOOK_CLOSING, version=7):
             with open(root / "calibrations" / "joint_cal_2026-10-29.pkl", "wb") as fh:
                 pickle.dump({"chain_diagnostics": {"source": "yfinance", "fetched_at": fetched}}, fh)
             ctx = types.SimpleNamespace(vx={"report_version": version}, session="2026-10-29", s=None,
@@ -1320,7 +1320,7 @@ class TestRecomputeAudit:
             "Heston row: when the fit's chain was downloaded (its record, UTC)"]
         assert failed(row, fetched="2026-10-29T22:00:00Z") == []            # Thu 17:45 ET: still closing
         assert failed(row + clause, book=M.BOOK_OVERNIGHT) == [shown]        # scored on the overnight book
-        assert failed(row, version=5) == []
+        assert failed(row, version=6) == []
 
     def test_it_checks_every_book_of_the_newest_session_on_the_overview(self, monkeypatch, tmp_path):
         """FUND_GRADE_PLAN 0.8: a weekday session can hold its closing book (the close
