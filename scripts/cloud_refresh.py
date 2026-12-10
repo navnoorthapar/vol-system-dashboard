@@ -1075,9 +1075,11 @@ def _official_closes_changed(sess: str, vix_doc: dict) -> list[str]:
     then on. Only indices with a close on both sides are compared: a DB without
     the session (not restored) says nothing about the report."""
     from joint_vol_calibration.surface import vix as vx
-    stored = {name: (row.get("official") or {}).get("close")
-              for name, row in (vix_doc.get("indices") or {}).items() if isinstance(row, dict)}
-    stored = {k: v for k, v in stored.items() if isinstance(v, (int, float))}
+    stored: dict[str, float] = {}
+    for name, row in (vix_doc.get("indices") or {}).items():
+        close = (row.get("official") or {}).get("close") if isinstance(row, dict) else None
+        if isinstance(close, (int, float)):
+            stored[name] = float(close)
     if not stored:
         return []
     try:
@@ -1088,8 +1090,8 @@ def _official_closes_changed(sess: str, vix_doc: dict) -> list[str]:
     out = []
     for name, close in sorted(stored.items()):
         cur = (now.get(name) or {}).get("close")
-        if isinstance(cur, (int, float)) and abs(float(cur) - float(close)) > OFFICIAL_CLOSE_TOL:
-            out.append(f"{name} {float(close):.2f} -> {float(cur):.2f}")
+        if isinstance(cur, (int, float)) and abs(float(cur) - close) > OFFICIAL_CLOSE_TOL:
+            out.append(f"{name} {close:.2f} -> {float(cur):.2f}")
     return out
 
 
