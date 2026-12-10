@@ -152,6 +152,8 @@ advisories (43 distinct) in four packages; each is an allowlist entry with its r
 | filelock | 3.32.3 | 3 (ReadWriteLock, soft locks; two Windows only) | 4.2.1 | torch dependency; nothing here uses those locks (2026-12-31) |
 | setuptools | 84.0.0 | GHSA-xmj3-9gf7-h52w (Windows legacy egg install) | 84.1.0 | torch dependency; Linux runners, pip installs (2026-12-31) |
 
+On 2026-12-10 the gate's own run found new filelock and soupsieve advisories the allowlist did not cover; filelock 4.3.0 and soupsieve 4.1.3 fixed them and their entries were removed. The same week's lock recompile (the Dependabot updates) took pillow 13.0.0 and setuptools 84.2.1, which clear every remaining entry, so the allowlist is empty.
+
 ## Licences
 
 **Runtime (Python).** C23 added `arch` (NCSA; it installs `statsmodels`, BSD-3) for the bootstrap, SPA/StepM and the
