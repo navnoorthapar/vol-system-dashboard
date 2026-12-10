@@ -1770,32 +1770,32 @@
     "svi": {
      "butterfly_violations": 0,
      "calendar_violations": 71,
-     "common_oos_median_abs_hs": 1.588706923,
+     "common_oos_median_abs_hs": 1.588706928,
      "inside_spread_pct": 33.76880443,
-     "median_abs_hs": 1.619229835,
+     "median_abs_hs": 1.619229832,
      "oos_inside_spread_pct": 33.88888889,
-     "oos_rmse_vp": 0.3188566054,
-     "rmse_vp": 0.3182169148
+     "oos_rmse_vp": 0.3188565541,
+     "rmse_vp": 0.3182168657
     },
     "svi_cal": {
      "butterfly_violations": 0,
      "calendar_violations": 0,
-     "common_oos_median_abs_hs": 1.751824797,
+     "common_oos_median_abs_hs": 1.751816469,
      "inside_spread_pct": 32.38321457,
-     "median_abs_hs": 1.767369677,
+     "median_abs_hs": 1.76737069,
      "oos_inside_spread_pct": 33.01587302,
-     "oos_rmse_vp": 0.3451821295,
-     "rmse_vp": 0.3483353109
+     "oos_rmse_vp": 0.3451823669,
+     "rmse_vp": 0.3483354859
     }
    },
    "n_quotes": 2526,
    "quote_time": null,
-   "report_version": 6,
+   "report_version": 8,
    "session": "2026-12-07",
    "source": "yfinance",
    "vix_gap_attribution": {
-    "residual_pts": 0.5231850529,
-    "truncation_pts": 0.02609595721
+    "residual_pts": 0.5231849999,
+    "truncation_pts": 0.02609601022
    },
    "vix_method": "cboe_rules",
    "vix_official": 23.26,
@@ -1849,7 +1849,7 @@
    },
    "n_quotes": 2918,
    "quote_time": null,
-   "report_version": 6,
+   "report_version": 8,
    "session": "2026-12-09",
    "source": "yfinance",
    "vix_gap_attribution": {
