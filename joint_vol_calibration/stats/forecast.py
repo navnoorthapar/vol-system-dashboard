@@ -42,7 +42,7 @@ Tests:
 from __future__ import annotations
 
 from collections.abc import Iterable
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 import numpy as np
 import numpy.typing as npt
@@ -170,9 +170,9 @@ def garch_forecast(log_returns: pd.Series, horizon: int = HORIZON, o: int = 0,
     out = np.full(n, np.nan)
     for s in range(int(train_min), n, int(refit_every)):
         end = min(s + int(refit_every), n)
-        fit = arch_model(x[:s + 1], mean="Zero", vol="GARCH", p=1, o=int(o), q=1,
+        fit = arch_model(x[:s + 1], mean="zero", vol="garch", p=1, o=int(o), q=1,
                          dist="normal").fit(disp="off", show_warning=False)
-        fixed = arch_model(x[:end], mean="Zero", vol="GARCH", p=1, o=int(o), q=1,
+        fixed = arch_model(x[:end], mean="zero", vol="garch", p=1, o=int(o), q=1,
                            dist="normal").fix(fit.params.to_numpy())
         fc = fixed.forecast(horizon=int(horizon), start=s, reindex=False, method="analytic")
         var = fc.variance.to_numpy()          # rows: origins s..end-1, cols: steps 1..h
@@ -249,7 +249,8 @@ def mcs(losses: pd.DataFrame, size: float = 0.10, block_size: int = HORIZON,
     from arch.bootstrap import MCS
 
     m = MCS(losses.astype(float), size=float(size), reps=int(reps), block_size=int(block_size),
-            method=method, bootstrap="stationary", seed=int(seed))
+            method=cast(Literal["r", "max"], method.lower()), bootstrap="stationary",
+            seed=int(seed))
     m.compute()
     pv = m.pvalues["Pvalue"].astype(float)
     return {"pvalues": {str(k): float(v) for k, v in pv.items()},

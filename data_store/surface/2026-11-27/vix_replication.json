@@ -1,7 +1,7 @@
 {
  "beta": {
   "atm_over_var_swap_30d_svi_cal": 0.8365827846,
-  "atm_over_vix_official": 0.8261933173,
+  "atm_over_vix_official": 0.8279319396,
   "atm_over_vix_replicated": 0.8143926892,
   "atm_vol_30d_essvi": 19.04909562,
   "atm_vol_30d_method": "near / next ATM mid IVs of the replicated VIX's own terms, combined with the VIX constant-maturity weights",
@@ -10,7 +10,7 @@
   "var_swap_vol_30d_essvi_k_-3_to_2": 22.481429,
   "var_swap_vol_30d_svi_cal_k_-3_to_2": 22.92679438,
   "var_swap_vol_30d_svi_k_-3_to_2": 22.99093903,
-  "vix_official": 23.81,
+  "vix_official": 23.76,
   "vix_replicated": 24.15500918
  },
  "calculation_time_basis": "chain_t_origin",
@@ -28,11 +28,11 @@
  "gap_notes": [
   "VIX9D is not replicated from the stored chain: no stored Cboe candidate expiries on both sides of 9 days: the nearest pair 2026-12-11 (14.0d) / 2026-12-24 (27.0d) would extrapolate (near weight 1.385, outside [0, 1]), which is not Cboe's interpolation.",
   "The stored chain holds no zero-bid lines (two-sided capture), so Cboe's two-consecutive-zero-bid stop cannot trigger: every stored OTM strike with a bid enters the strip, which can only add variance relative to Cboe's rule on the same book; the stored book's own strike range is the binding limit.",
-  "No quote time is stored for this snapshot (Yahoo); the calculation uses 16:00 ET on the session and the official close is the 16:15 ET print (the official index traded 23.81-27.52 that session). Any intraday drift between the snapshot and 16:15 is unmeasured.",
+  "No quote time is stored for this snapshot (Yahoo); the calculation uses 16:00 ET on the session and the official close is the 16:15 ET print (the official index traded 23.76-27.52 that session). Any intraday drift between the snapshot and 16:15 is unmeasured.",
   "near-term 2026-12-24: 136 puts / 72 calls, strip K/F 0.356-1.176",
   "next-term 2027-01-22: 69 puts / 48 calls, strip K/F 0.409-1.254",
   "Model variance swaps at 30 days (k in [-3, 2], wings beyond the fitted K/F 0.70-1.30 extrapolated, so each inherits its model's wing bias): SVI-cal 22.93, SVI 22.99, eSSVI 22.48.",
-  "Gap attribution (VIX, SVI-cal surface): replicated - official = +0.35. Strikes beyond the stored strip would add +0.01 under the surface's wing; the stored quotes beyond the fitted K/F 0.70-1.30 are 0.56 index points richer than that wing, so the truncation figure likely understates. Inside the fitted range market and surface differ by +0.12 (these two terms set the replication against the surface; they are not part of the gap). Left unexplained by the chain: -0.35 (official - replicated - truncation; 103% of official - replicated): snapshot timing vs the 16:15 ET print, stale quotes."
+  "Gap attribution (VIX, SVI-cal surface): replicated - official = +0.40. Strikes beyond the stored strip would add +0.01 under the surface's wing; the stored quotes beyond the fitted K/F 0.70-1.30 are 0.56 index points richer than that wing, so the truncation figure likely understates. Inside the fitted range market and surface differ by +0.12 (these two terms set the replication against the surface; they are not part of the gap). Left unexplained by the chain: -0.40 (official - replicated - truncation; 102% of official - replicated): snapshot timing vs the 16:15 ET print, stale quotes."
  ],
  "indices": {
   "VIX": {
@@ -157,7 +157,7 @@
      0.7,
      1.3
     ],
-    "gap_pts": 0.3450091794,
+    "gap_pts": 0.3950091794,
     "identity": "official - L0 = truncation_pts + residual_pts: only the truncation term explains the gap; far_wing + fit_inside_range + discretisation = L0 - L2c decompose the replication against the surface, not the gap",
     "levels": {
      "L0_replicated": 24.15500918,
@@ -166,22 +166,22 @@
      "L2c_model_continuous_on_strip": 23.46339292,
      "L3_model_continuous_k_-3_to_2": 23.47241052
     },
-    "official": 23.81,
-    "residual_pts": -0.3540267872,
-    "residual_share_of_official_minus_replicated": 1.026137298,
+    "official": 23.76,
+    "residual_pts": -0.4040267872,
+    "residual_share_of_official_minus_replicated": 1.022828856,
     "surface": "svi_cal",
     "truncation_pts": 0.009017607761
    },
-   "gap_vs_official": 0.3450091794,
+   "gap_vs_official": 0.3950091794,
    "headline_method": "cboe_rules",
    "official": {
-    "close": 23.81,
+    "close": 23.76,
     "high": 27.52,
-    "low": 23.81,
+    "low": 23.76,
     "open": 24.89,
     "source": "cboe",
     "table": "vix_daily",
-    "term_structure_close": 23.81
+    "term_structure_close": 23.76
    },
    "official_inside_day_range": true,
    "parity_forward": {
