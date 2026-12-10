@@ -3866,6 +3866,7 @@ def risk_extras(d: dict, gdf: pd.DataFrame | None) -> None:
                 vals = gdf[col].astype(float) * (100.0 if key == "iv" else 1.0)
             lo, hi = float(vals.min()), float(vals.max())
             lim = float(vals.abs().max()) or 1.0
+            vmap = vals.to_dict()
             rows = []
             for T in maturities:
                 cells = []
@@ -3875,7 +3876,7 @@ def risk_extras(d: dict, gdf: pd.DataFrame | None) -> None:
                         cells.append(cell("", None,
                                           detail=f"T {T}d · ln(K/F) {_fmt(c, '+.3f')}: no stored Greeks"))
                         continue
-                    v = float(vals.loc[r.Index])
+                    v = float(vmap[r.Index])
                     bg = seq_colour(v, lo, hi) if scale == "seq" else div_colour(v, lim)
                     det = (f"T {T}d · ln(K/F) {_fmt(c, '+.3f')} · K {_fmt(r.K, ',.0f')} · "
                            f"IV {_fmt(cast(float, r.iv) * 100, '.1f')}% · {label} "

@@ -75,13 +75,35 @@ def gated():
     return _gated_cals()
 
 
-def test_vx_leg_reproduces_each_fits_recorded_out_of_sample_rmse(gated):
+@pytest.fixture(scope="module")
+def record_db(tmp_path_factory) -> Path:
+    """A copy of the checkout's database with the committed market record upserted
+    into it, as the daily job and app.record_db read it. The tracked
+    data_store/vol_system.db is a cache the bot never commits: a fit the bot
+    accepted (2026-10-30 on) has its VX settlements in data_store/market/
+    vix_futures_daily but not in the cache, so its leg read None from the cache."""
+    import shutil
+
+    from joint_vol_calibration.data import database as dbm
+    dst = tmp_path_factory.mktemp("record_db") / "vol_system.db"
+    shutil.copy2(DB, dst)
+    mp = pytest.MonkeyPatch()
+    mp.setattr(dbm, "DB_PATH", dst)
+    try:
+        dbm.import_market_partitions(ROOT / "data_store" / "market", tables=["vix_futures_daily"])
+    finally:
+        mp.undo()
+    return dst
+
+
+def test_vx_leg_reproduces_each_fits_recorded_out_of_sample_rmse(gated, record_db):
     """Acceptance 1: for every gated fit that recorded a VX score, the model curve
     recomputed from its parameters against the stored settlements of its own
     session gives losses.vx_futures_rmse_oos to 1e-6. A fit that recorded none
     ran before its session's settlements were stored; once the daily job stores
-    them (FUND_GRADE_PLAN 1.12) its leg is drawn from them, as Calibration says."""
-    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    them (FUND_GRADE_PLAN 1.12) its leg is drawn from them, as Calibration says.
+    Read from the committed record (record_db), not the checkout's cache."""
+    con = sqlite3.connect(f"file:{record_db}?mode=ro", uri=True)
     checked = 0
     for session, cal in gated:
         rec = _losses(cal).get("vx_futures_rmse_oos")

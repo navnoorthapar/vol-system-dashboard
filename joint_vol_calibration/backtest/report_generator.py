@@ -664,8 +664,8 @@ class ReportGenerator:
         K = float(c7["S"].iloc[0])
         covid = pd.Timestamp("2020-03-16")
         covid_txt = ""
-        if covid in c7.index and pd.notna(c7.loc[covid, "pdv_ratio"]):
-            row = c7.loc[covid]
+        row = c7.loc[covid] if covid in c7.index else None
+        if row is not None and pd.notna(row["pdv_ratio"]):
             covid_txt = (f" On 2020-03-16 σ_PDV = {row['sigma_pdv']:.1%} vs σ_ATM = "
                          f"{row['sigma_atm']:.1%} (ratio {row['pdv_ratio']:.2f}).")
 
