@@ -4,7 +4,7 @@
    "arg-type": 20,
    "assignment": 2,
    "attr-defined": 4,
-   "call-overload": 6,
+   "call-overload": 5,
    "index": 8,
    "operator": 3,
    "type-var": 3,
@@ -62,7 +62,6 @@
   "joint_vol_calibration/data/database.py": {
    "arg-type": 1,
    "assignment": 1,
-   "call-overload": 1,
    "var-annotated": 1
   },
   "joint_vol_calibration/data/yf_downloader.py": {
@@ -78,11 +77,10 @@
    "return-value": 1
   },
   "joint_vol_calibration/models/nn_pricer.py": {
-   "arg-type": 7,
-   "assignment": 2,
+   "arg-type": 5,
+   "assignment": 1,
    "dict-item": 3,
    "index": 1,
-   "operator": 4,
    "var-annotated": 1
   },
   "joint_vol_calibration/models/pdv.py": {
@@ -158,6 +156,6 @@
   }
  },
  "tool": "mypy",
- "total": 368,
- "version": "mypy 2.4.0 (compiled: yes)"
+ "total": 359,
+ "version": "mypy 2.4.1 (compiled: yes)"
 }
