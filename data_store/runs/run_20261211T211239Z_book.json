@@ -1,0 +1,104 @@
+{
+  "artifacts": {},
+  "backfill": {
+    "deferred": [
+      "2026-11-18",
+      "2026-11-17",
+      "2026-11-16",
+      "2026-11-13",
+      "2026-11-12",
+      "2026-11-11",
+      "2026-11-10",
+      "2026-11-09",
+      "2026-11-06",
+      "2026-11-05",
+      "2026-11-04",
+      "2026-11-03",
+      "2026-11-02",
+      "2026-10-30",
+      "2026-10-29",
+      "2026-10-28",
+      "2026-10-27",
+      "2026-10-26",
+      "2026-10-20",
+      "2026-10-16",
+      "2026-06-18",
+      "2026-05-29",
+      "2026-03-27",
+      "2026-03-24"
+    ],
+    "rebuilt": {
+      "2026-11-19": {
+        "surface": true
+      },
+      "2026-11-23": {
+        "surface": true
+      }
+    }
+  },
+  "calibration": {
+    "chain": {},
+    "reason": "the live option book at 2026-12-11 16:12 ET holds session 2026-12-11's quotes, not the last closed session 2026-12-10: refusing to store them as 2026-12-10 (calibrate after the 16:15 ET cutoff)",
+    "session": "2026-12-10",
+    "status": "skipped"
+  },
+  "capture": {
+    "captures": {},
+    "reason": "the live option book at 2026-12-11 16:12 ET holds session 2026-12-11's quotes, not the last closed session 2026-12-10: refusing to store them as 2026-12-10 (calibrate after the 16:15 ET cutoff)",
+    "session": "2026-12-10",
+    "status": "skipped"
+  },
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-12-10",
+  "forward_ledger": {
+    "book": null,
+    "file": null,
+    "reason": "no Cboe capture or Yahoo chain of 2026-12-10 in this run",
+    "status": "no_live_book"
+  },
+  "freeze": {
+    "ok": true,
+    "reason": "ok"
+  },
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "48876557530",
+    "sha": "709c2f4bcd5131f320673fc20636d4473e2eafcb"
+  },
+  "headline_calibration": {
+    "age_sessions": 1,
+    "session": "2026-12-09"
+  },
+  "publish_blockers": [],
+  "publishable": true,
+  "run_utc": "2026-12-11T21:12:39+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-12-10",
+  "slot": "book",
+  "steps": [
+    "market",
+    "capture",
+    "calibrate",
+    "freeze"
+  ],
+  "timings_s": {
+    "backfill": 16.5,
+    "calibrate": 0.4,
+    "capture": 0.0,
+    "forward_ledger": 0.1,
+    "freeze": 16.8,
+    "market": 3.4,
+    "persist": 0.2,
+    "restore": 7.6,
+    "total": 45.6
+  },
+  "warnings": [
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)",
+    "calibration skipped: the live option book at 2026-12-11 16:12 ET holds session 2026-12-11's quotes, not the last closed session 2026-12-10: refusing to store them as 2026-12-10 (calibrate after the 16:15 ET cutoff)",
+    "forward ledger for 2026-12-10 not recorded: no Cboe capture or Yahoo chain of 2026-12-10 in this run"
+  ]
+}
