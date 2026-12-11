@@ -80,6 +80,13 @@ PROVENANCE_KEYS = {"methods", "chain_diagnostics",
                    # the identifiability report, the VVIX check and the rate reference
                    "optimizer", "optimizer_message", "multistart", "identifiability",
                    "vvix_check", "de_check", "rate_reference"}
+# A multi-start TRF fit's n_evals is the sum of its runs' evaluation counts
+# (multistart.n_residual_evals + n_jacobian_evals, provenance above): a start
+# that does not win can stop one iteration apart across machines while the
+# accepted fit agrees to ~1e-13, so for those fits it is reported, not failed.
+# Likewise de_message, which for those fits is the winning start's TRF stop
+# reason (ftol or xtol, whichever it met first).
+TRF_PROVENANCE_KEYS = PROVENANCE_KEYS | {"n_evals", "de_message"}
 
 TOLERANCES = {
     "backtest": 1e-10,
@@ -109,14 +116,42 @@ _BACKTEST = ("from joint_vol_calibration.backtest.run_backtest import _load_data
 # refit is bit for bit), the daily bot's since then multi-start TRF warmed from
 # the previous accepted fit. They are read from the COMMITTED pickle in the
 # checkout ({ref}): run_step deletes the copy's pickle before the refit.
+# A TRF fit is refitted with the settings it recorded (methods.optimizer): the
+# warm start's parameters (warm_start="auto" would read the previous fit from
+# the scratch copy, which a parallel step may be deleting or rewriting), the
+# number of Sobol starts, the Jacobian and the DE check. And with the inputs
+# the bot had when it fitted, which the record has gained since: the Treasury
+# curve of the date it recorded (curve_date; the bot can fit before Treasury
+# publishes the session's curve, which a later run then stores), and no VX
+# futures when it recorded none (their capture began on 2026-10-30, and the
+# record was backfilled; they are scored out of sample only).
 _REFIT = ("import pickle\n"
           "from joint_vol_calibration.calibration.joint_calibrator import (\n"
           "    JointCalibrator, recorded_inputs)\n"
+          "from joint_vol_calibration.data import rates\n"
           "with open({ref!r}, 'rb') as f:\n"
           "    ref = pickle.load(f)\n"
-          "c = JointCalibrator(as_of_date={session!r}, **recorded_inputs(ref))\n"
+          "rr = ref.get('rate_reference') if isinstance(ref.get('rate_reference'), dict) else {{}}\n"
+          "cd = rr.get('curve_date') if rr.get('kind') == 'treasury_curve' else None\n"
+          "get_zero_curve = rates.get_zero_curve\n"
+          "if cd:\n"
+          "    rates.get_zero_curve = lambda as_of, **kw: get_zero_curve(\n"
+          "        cd if as_of == {session!r} else as_of, **kw)\n"
+          "try:\n"
+          "    c = JointCalibrator(as_of_date={session!r}, **recorded_inputs(ref))\n"
+          "finally:\n"
+          "    rates.get_zero_curve = get_zero_curve\n"
+          "if ref.get('n_vx_futures') == 0 and len(getattr(c, 'vx_futures', ())):\n"
+          "    c.vx_futures = c.vx_futures.iloc[:0]\n"
           "opt = 'de' if ref.get('optimizer', 'de') == 'de' else 'trf'\n"
-          "c.calibrate(verbose=False, optimizer=opt)\n"
+          "kw = {{}}\n"
+          "if opt == 'trf':\n"
+          "    m = ref['methods']['optimizer']\n"
+          "    ws = m.get('warm_start')\n"
+          "    kw = dict(warm_start=ws['params'] if isinstance(ws, dict) else None,\n"
+          "              n_starts=m['n_sobol_starts'], jacobian=m['jacobian'],\n"
+          "              de_check=bool(m.get('de_check')))\n"
+          "c.calibrate(verbose=False, optimizer=opt, **kw)\n"
           "c.save()\n")
 
 
@@ -321,16 +356,29 @@ class Step:
     # why the step cannot run (its input could not be determined): reported as a
     # failed check by main(), never raised while the steps are being built
     error: str = ""
+    # the scratch copy it runs in: TREE (the checkout as committed) or
+    # RECORD_TREE (the database rebuilt from the committed record first)
+    tree: str = "tree"
+
+
+TREE, RECORD_TREE = "tree", "tree-record"
+
+
+def v2_fits(root: Path) -> dict[str, str]:
+    """Session -> optimiser ('de' when the pickle records none) of the
+    committed model_version 2 Heston fits."""
+    out = {}
+    for p in sorted((root / DS / "calibrations").glob("joint_cal_*.pkl")):
+        with open(p, "rb") as fh:
+            ref = pickle.load(fh)
+        if ref.get("model_version") == 2:
+            out[p.stem.removeprefix("joint_cal_")] = ref.get("optimizer", "de")
+    return out
 
 
 def v2_sessions(root: Path) -> list[str]:
     """Sessions of the committed model_version 2 Heston fits."""
-    out = []
-    for p in sorted((root / DS / "calibrations").glob("joint_cal_*.pkl")):
-        with open(p, "rb") as fh:
-            if pickle.load(fh).get("model_version") == 2:
-                out.append(p.stem.removeprefix("joint_cal_"))
-    return out
+    return list(v2_fits(root))
 
 
 def source_calibration(root: Path, artifact: str, key: bytes) -> tuple[str | None, str]:
@@ -366,6 +414,8 @@ def build_steps(root: Path, parts: Iterable[str] | None = None) -> list[Step]:
     want = tuple(parts) if parts is not None else None
 
     def wanted(name: str) -> bool:
+        # a part names a step or a prefix of its name ("calibration",
+        # "calibration-2026-11")
         return want is None or name.startswith(want)
 
     py = sys.executable
@@ -385,13 +435,19 @@ def build_steps(root: Path, parts: Iterable[str] | None = None) -> list[Step]:
     if wanted("scenario") and (root / DS / "greeks" / "scenario_grid.parquet").exists():
         steps.append(_derived_step("scenario", "joint_vol_calibration.greeks.scenario_grid",
                                    "greeks/scenario_grid.parquet", b"scenario_provenance", "scenario", root))
-    if wanted("calibration-"):
-        steps.extend(Step(f"calibration-{s}", [py, "-c", _REFIT.format(
-                              session=s, ref=str(root / DS / "calibrations" / f"joint_cal_{s}.pkl"))],
-                          [(f"{DS}/calibrations/joint_cal_{s}.pkl", "calibration",
-                            {"skip": VOLATILE_KEYS, "optional": OPTIONAL_KEYS,
-                             "provenance": PROVENANCE_KEYS})])
-                     for s in v2_sessions(root))
+    # The daily bot's fits (multi-start TRF) were made from chains and market
+    # rows it commits as files (data_store/options, data_store/market), not in
+    # the committed database, which the bot does not update: they are refitted
+    # in RECORD_TREE, whose database main() rebuilds from that record first
+    # (pipeline resync-db). The DE fits before them were made from the
+    # committed database and are refitted on it, bit for bit.
+    steps.extend(Step(f"calibration-{s}", [py, "-c", _REFIT.format(
+                          session=s, ref=str(root / DS / "calibrations" / f"joint_cal_{s}.pkl"))],
+                      [(f"{DS}/calibrations/joint_cal_{s}.pkl", "calibration",
+                        {"skip": VOLATILE_KEYS, "optional": OPTIONAL_KEYS,
+                         "provenance": PROVENANCE_KEYS if opt == "de" else TRF_PROVENANCE_KEYS})],
+                      tree=TREE if opt == "de" else RECORD_TREE)
+                 for s, opt in v2_fits(root).items() if wanted(f"calibration-{s}"))
     rest = [
         Step("beta_grid", [py, "-m", "joint_vol_calibration.backtest.run_backtest", "--beta-sensitivity",
                            "--csv", f"{bt}/beta_sensitivity.csv"],
@@ -422,6 +478,17 @@ def copy_tree(src: Path, dst: Path) -> None:
             shutil.copy2(s, d)
 
 
+def rebuild_record_database(tree: Path, log_dir: Path) -> int:
+    """Rebuild the scratch copy's database from the committed record, offline
+    (python -m joint_vol_calibration.data.pipeline resync-db): the market
+    partitions and every committed chain, as the daily bot stored them."""
+    env = {**os.environ, **ENV, "PYTHONPATH": str(tree)}
+    with open(log_dir / "resync-db.log", "w") as log:
+        r = subprocess.run([sys.executable, "-m", "joint_vol_calibration.data.pipeline", "resync-db"],
+                           cwd=tree, env=env, stdout=log, stderr=subprocess.STDOUT, check=False)
+    return r.returncode
+
+
 def run_step(step: Step, tree: Path, log_dir: Path) -> tuple[int, float]:
     """Run one step in the scratch tree. Its outputs are deleted first, so a
     step that exits 0 without writing them fails as "not regenerated" instead
@@ -449,15 +516,25 @@ def main(argv: list[str] | None = None) -> int:
     want = [w.strip() for w in args.only.split(",") if w.strip()] if args.only else None
     steps = [s for s in build_steps(ROOT, parts=want) if args.full or not s.full_only]
     out = args.out.resolve()
-    tree, logs = out / "tree", out / "logs"
-    if tree.exists():
-        shutil.rmtree(tree)
+    logs = out / "logs"
+    trees = {name: out / name for name in sorted({s.tree for s in steps} | {TREE})}
+    for t in trees.values():
+        if t.exists():
+            shutil.rmtree(t)
     logs.mkdir(parents=True, exist_ok=True)
     # The default output (.reproduce/) is inside the checkout: keep it out of git status.
     if out.is_relative_to(ROOT.resolve()) and not (out / ".gitignore").exists():
         (out / ".gitignore").write_text("*\n")
-    print(f"copying the tracked files to {tree} ...", flush=True)
-    copy_tree(ROOT, tree)
+    tree_error: dict[str, str] = {}
+    for name, t in trees.items():
+        print(f"copying the tracked files to {t} ...", flush=True)
+        copy_tree(ROOT, t)
+        if name == RECORD_TREE:
+            print("rebuilding its database from the committed record (resync-db) ...", flush=True)
+            code = rebuild_record_database(t, logs)
+            if code != 0:
+                tree_error[name] = (f"rebuilding the database from the record failed (exit {code}); "
+                                    "see logs/resync-db.log")
 
     # the S3 null step rewrites full_results.pkl; run it after the backtest check
     ordered = [s for s in steps if s.name != "s3_null"]
@@ -466,11 +543,13 @@ def main(argv: list[str] | None = None) -> int:
     timings: dict[str, float] = {}
 
     def do(step: Step) -> list[Check]:
-        if step.error:
+        error = step.error or tree_error.get(step.tree, "")
+        if error:
             c = Check(step.name, 0.0)
-            c.problems.append(f"not run: {step.error}")
-            print(f"  {step.name:<26} not run: {step.error}", flush=True)
+            c.problems.append(f"not run: {error}")
+            print(f"  {step.name:<26} not run: {error}", flush=True)
             return [c]
+        tree = trees[step.tree]
         code, secs = run_step(step, tree, logs)
         timings[step.name] = secs
         print(f"  {step.name:<26} exit {code}  {secs:6.1f} s", flush=True)
@@ -501,7 +580,8 @@ def main(argv: list[str] | None = None) -> int:
                                                 full=args.full))
         print(f"status: {args.status}", flush=True)
     if not args.keep:
-        shutil.rmtree(tree, ignore_errors=True)
+        for t in trees.values():
+            shutil.rmtree(t, ignore_errors=True)
     bad = [c for c in checks if not c.ok]
     print(f"\n{len(checks) - len(bad)}/{len(checks)} artifacts reproduce within tolerance"
           f" (report: {out / 'report.md'})")

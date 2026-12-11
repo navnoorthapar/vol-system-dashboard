@@ -453,6 +453,67 @@ def test_reproduce_refits_each_fit_from_its_committed_record(monkeypatch):
         assert cal["optimizer"] == ("de" if ref.get("optimizer", "de") == "de" else "trf")
 
 
+def test_reproduce_refits_the_bot_fits_on_the_record_with_their_recorded_settings(monkeypatch):
+    """The daily bot's fits (multi-start TRF from 2026-10-26) were made from the
+    chains and market rows it commits as files, not from the committed database:
+    refitted there, 2026-10-26 used the 2026-10-16 chain and later sessions wrote
+    no pickle, and the weekly check failed from 2026-11-02. They now run in the
+    scratch copy whose database is rebuilt from the record, with the warm start,
+    starts, Jacobian, DE check and Treasury curve they recorded; the DE fits stay
+    on the committed database."""
+    import importlib.util
+    import pickle
+    import sys
+    spec = importlib.util.spec_from_file_location("reproduce_bot_fits_under_test",
+                                                  ROOT / "scripts" / "ci" / "reproduce.py")
+    mod = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, spec.name, mod)
+    spec.loader.exec_module(mod)
+    steps = mod.build_steps(ROOT, parts=("calibration",))
+    from joint_vol_calibration.calibration import joint_calibrator as jc
+    from joint_vol_calibration.data import rates
+    get_zero_curve = rates.get_zero_curve
+    seen = []
+
+    class FakeCalibrator:
+        def __init__(self, **kw):
+            seen.append(("init", kw, rates.get_zero_curve("x")))
+
+        def calibrate(self, **kw):
+            seen.append(("calibrate", kw))
+
+        def save(self):
+            pass
+    monkeypatch.setattr(jc, "JointCalibrator", FakeCalibrator)
+    monkeypatch.setattr(rates, "get_zero_curve", lambda as_of, **kw: as_of)
+    trf = 0
+    for step in steps:
+        session = step.name.removeprefix("calibration-")
+        with open(ROOT / "data_store" / "calibrations" / f"joint_cal_{session}.pkl", "rb") as f:
+            ref = pickle.load(f)
+        seen.clear()
+        exec(compile(step.argv[-1], step.name, "exec"), {})        # noqa: S102 (the step's own code)
+        (_, _, curve_for_x), (_, cal) = seen
+        assert curve_for_x == "x"                                 # only the session's curve is pinned
+        assert rates.get_zero_curve("y") == "y"                   # and restored
+        if ref.get("optimizer", "de") == "de":
+            assert step.tree == mod.TREE
+            assert cal == {"verbose": False, "optimizer": "de"}
+            continue
+        trf += 1
+        m = ref["methods"]["optimizer"]
+        assert step.tree == mod.RECORD_TREE
+        assert cal["warm_start"] == m["warm_start"]["params"]
+        assert (cal["n_starts"], cal["jacobian"], cal["de_check"]) == (
+            m["n_sobol_starts"], m["jacobian"], bool(m["de_check"]))
+        assert step.outputs[0][2]["provenance"] == mod.TRF_PROVENANCE_KEYS
+    assert trf
+    assert rates.get_zero_curve is not get_zero_curve             # monkeypatch's, untouched
+    # --only takes a step name or any prefix of one
+    one = steps[-1].name
+    assert [s.name for s in mod.build_steps(ROOT, parts=(one,))] == [one]
+
+
 def test_reproduce_steps_do_not_read_derived_artifacts_for_the_refits(tmp_path, monkeypatch):
     """PROD-3: build_steps read the provenance of the bot-written Greeks surface and
     scenario grid unconditionally, so a surface written without b'greeks_provenance'
