@@ -17,7 +17,7 @@ the result with the committed file:
 | `greeks/greeks_surface.parquet` | `risk_monitor --calibration <the fit its provenance names>` (the headline fit: 2026-10-16 until the daily bot accepts a newer one and rebuilds it) | every column | 1e-10 |
 | `greeks/scenario_grid.parquet` | `python -m joint_vol_calibration.greeks.scenario_grid --calibration <the fit its provenance names>` | every column | 1e-10 |
 | `backtest/delta_hedge_2020.parquet` | `run_backtest --c7` | every column | 1e-10 |
-| `calibrations/joint_cal_<session>.pkl` × 5 | `JointCalibrator(as_of_date=<session>, **recorded_inputs(<committed fit>)).calibrate(optimizer=<the optimiser that made it>); save()`: the VIX targets and the reference rate the fit recorded (C23 restated the database's VIX family, and new fits discount on the Treasury curve), and differential evolution for every committed fit (they record no `optimizer`; the daily bot's fits record `trf_multistart`) | every field except `fit_time` and `run_utc`; `methods` and `chain_diagnostics` reported, not failed (below) | 1e-6 |
+| `calibrations/joint_cal_<session>.pkl`, every model_version 2 fit | `JointCalibrator(as_of_date=<session>, **recorded_inputs(<committed fit>)).calibrate(optimizer=<the optimiser that made it>); save()`: the VIX targets and the reference rate the fit recorded (C23 restated the database's VIX family, and new fits discount on the Treasury curve); differential evolution for the fits before C23 (they record no `optimizer`), multi-start TRF with the fit's recorded settings for the daily bot's (`trf_multistart`, below) | every field except `fit_time` and `run_utc`; `methods` and `chain_diagnostics` reported, not failed (below) | 1e-6 |
 | `backtest/beta_sensitivity.csv` (`--full`) | `run_backtest --beta-sensitivity` | every cell | 1e-9 (10 significant digits) |
 | `backtest/c22_bridge.csv` (`--full`) | `c22_bridge --csv` | every cell | 1e-9 |
 | `backtest/c23_bridge.csv` | `c23_bridge --csv` (4 backtests) | every cell | 1e-9 |
@@ -34,6 +34,32 @@ inputs, not the model's outputs. Every difference in them is listed in the repor
 committed pickles were written before later provenance fields existed, and a fit made by the daily job from the live
 download records the download's raw line count, where a refit from the stored chain (which keeps only two-sided
 lines, by design) records its own.
+
+### The daily bot's fits
+
+From 2026-10-26 the daily bot fits each session with multi-start TRF on the chain it downloads, and commits that
+chain (`data_store/options/spx_<session>.parquet`) and the market rows (`data_store/market/`), not the database
+(`data_store/vol_system.db`), whose newest SPX chain is 2026-10-16. Refitted on the committed database, the 2026-10-26
+fit used the 2026-10-16 chain and every later session resolved to 2026-10-26 and wrote no pickle of its own, so the
+weekly check failed from 2026-11-02 (5 of 29 calibrations within tolerance on 2026-12-07). Their refits now run in a
+second scratch copy, `<out>/tree-record`, whose database is first rebuilt offline from the committed record
+(`python -m joint_vol_calibration.data.pipeline resync-db`, log in `<out>/logs/resync-db.log`; if it fails, those
+steps fail as not run). The DE fits stay in `<out>/tree` on the committed database. Each TRF refit is given what its
+fit recorded:
+
+- the warm start's parameters, the number of Sobol starts, the Jacobian and the DE check (`methods.optimizer`).
+  `warm_start="auto"` would read the previous fit from the scratch copy, which a parallel step may be deleting or
+  rewriting;
+- the Treasury curve of its `rate_reference.curve_date`: the bot can fit before Treasury publishes the session's
+  curve, which a later run stores (the 2026-12-02 fit used the 2026-11-30 curve);
+- no VX futures when it recorded `n_vx_futures` 0: their capture began on 2026-10-30, and the record has since been
+  backfilled. They are scored out of sample only.
+
+For these fits `n_evals` and `de_message` are reported, not failed: `n_evals` sums the runs' evaluation counts
+(`multistart`, provenance) and `de_message` is the winning run's stop reason, and a start can stop one iteration apart
+on another machine while the accepted fit stays within tolerance. On 2026-12-11, at 80acf40 with this change, `make
+reproduce` passed 35 of 35 (all 29 calibrations; the largest calibration deviation, 6.0e-7, is the 2026-11-02 fit's
+out-of-sample RMSE on its longest expiry).
 
 ## Last result
 
