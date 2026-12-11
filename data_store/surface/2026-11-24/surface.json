@@ -792,6 +792,9 @@
   "chain": "data_store/options/spx_2026-11-24.parquet",
   "chain_rows": 5836,
   "chain_sha256": "20eb2815306b15d996acead1b84cd062d3056dfe63a4a04946e4bfeb4954fe16",
+  "closing_book_refusal": null,
+  "closing_book_run": "no-step",
+  "closing_books": 0,
   "fetched_at": "2026-11-25T11:34:56Z",
   "near_atm_two_sided_share": 1.0,
   "quote_time": null,
@@ -805,7 +808,7 @@
   "t_origin": "2026-11-24T16:00:00-05:00",
   "t_origin_basis": "session close 16:00 ET"
  },
- "report_version": 6,
+ "report_version": 8,
  "schema_version": 1,
  "session": "2026-11-24",
  "surfaces": {

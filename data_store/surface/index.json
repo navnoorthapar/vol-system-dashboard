@@ -1554,7 +1554,7 @@
    },
    "n_quotes": 2888,
    "quote_time": null,
-   "report_version": 6,
+   "report_version": 8,
    "session": "2026-11-24",
    "source": "yfinance",
    "vix_gap_attribution": {
@@ -1613,7 +1613,7 @@
    },
    "n_quotes": 2703,
    "quote_time": null,
-   "report_version": 6,
+   "report_version": 8,
    "session": "2026-11-27",
    "source": "yfinance",
    "vix_gap_attribution": {
