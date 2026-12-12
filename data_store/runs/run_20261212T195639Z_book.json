@@ -1,0 +1,122 @@
+{
+  "artifacts": {},
+  "backfill": {
+    "deferred": [
+      "2026-11-12",
+      "2026-11-11",
+      "2026-11-10",
+      "2026-11-09",
+      "2026-11-06",
+      "2026-11-05",
+      "2026-11-04",
+      "2026-11-03",
+      "2026-11-02",
+      "2026-10-30",
+      "2026-10-29",
+      "2026-10-28",
+      "2026-10-27",
+      "2026-10-26",
+      "2026-10-20",
+      "2026-10-16",
+      "2026-06-18",
+      "2026-05-29",
+      "2026-03-27",
+      "2026-03-24"
+    ],
+    "rebuilt": {
+      "2026-11-13": {
+        "surface": true
+      },
+      "2026-11-16": {
+        "surface": true
+      }
+    }
+  },
+  "calibration": {
+    "chain": {
+      "n_clean": null,
+      "n_expiries_with_carry": null,
+      "n_listed": 53,
+      "n_near_atm": 1339,
+      "n_raw": 7082,
+      "n_two_sided": 346,
+      "near_atm_two_sided_share": 0.0022404779686333084,
+      "quote_time": null,
+      "symbol": "^SPX",
+      "t_origin": "2026-12-11T16:00:00-05:00",
+      "t_origin_basis": "session close 16:00 ET"
+    },
+    "reason": "SPX book has no live two-sided quotes: 0% of 1339 near-ATM lines (|K/S-1|<3%) are two-sided (< 80%)",
+    "session": "2026-12-11",
+    "status": "skipped"
+  },
+  "capture": {
+    "captures": {
+      "SPX": {
+        "reason": "HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json",
+        "status": "failed"
+      },
+      "VIX": {
+        "reason": "HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json",
+        "status": "failed"
+      }
+    },
+    "reason": "SPX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json); VIX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json)",
+    "session": "2026-12-11",
+    "status": "failed"
+  },
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-12-11",
+  "forward_ledger": {
+    "book": null,
+    "file": null,
+    "reason": "no captured book of the session is usable: yahoo: not a live book (0% of near-ATM lines two-sided)",
+    "status": "no_live_book"
+  },
+  "freeze": {
+    "ok": true,
+    "reason": "ok"
+  },
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "49019084852",
+    "sha": "075304754832b1fd5d080f9a046a68842a0f252c"
+  },
+  "headline_calibration": {
+    "age_sessions": 2,
+    "session": "2026-12-09"
+  },
+  "publish_blockers": [],
+  "publishable": true,
+  "run_utc": "2026-12-12T19:56:39+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-12-11",
+  "slot": "book",
+  "steps": [
+    "market",
+    "capture",
+    "calibrate",
+    "freeze"
+  ],
+  "timings_s": {
+    "backfill": 88.1,
+    "calibrate": 3.2,
+    "capture": 0.2,
+    "forward_ledger": 0.3,
+    "freeze": 15.3,
+    "market": 3.0,
+    "persist": 0.2,
+    "restore": 5.1,
+    "total": 115.9
+  },
+  "warnings": [
+    "Cboe chain capture failed: SPX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json); VIX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json)",
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)",
+    "calibration skipped: SPX book has no live two-sided quotes: 0% of 1339 near-ATM lines (|K/S-1|<3%) are two-sided (< 80%)",
+    "forward ledger for 2026-12-11 not recorded: no captured book of the session is usable: yahoo: not a live book (0% of near-ATM lines two-sided)"
+  ]
+}
