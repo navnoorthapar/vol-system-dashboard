@@ -1200,7 +1200,7 @@
    },
    "n_quotes": 8922,
    "quote_time": "2026-11-14T00:49:50Z",
-   "report_version": 6,
+   "report_version": 8,
    "session": "2026-11-13",
    "source": "cboe",
    "vix_gap_attribution": {
@@ -1259,7 +1259,7 @@
    },
    "n_quotes": 8814,
    "quote_time": "2026-11-17T10:42:11Z",
-   "report_version": 6,
+   "report_version": 8,
    "session": "2026-11-16",
    "source": "cboe",
    "vix_gap_attribution": {
