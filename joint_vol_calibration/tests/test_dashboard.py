@@ -10359,7 +10359,7 @@ def test_model_risk_history_ends_with_todays_value_and_uses_todays_limits(dash, 
             assert m["history"]["last"] == pytest.approx(m["num"], abs=1e-12), m["check"]
         lim = dash.MONITOR_LIMITS[m["limits_key"]]
         size = abs if m["key"] == "vix_rep_gap" else float
-        if m["key"] == "vix_rep_gap" and m["status"] == "info":   # a gap not on a closing book
+        if m["key"] == "vix_rep_gap" and not m["limits_apply"]:   # a gap not on a closing book
             assert {x["status"] for x in m["history"]["dots"]} == {"info"}
             continue
         assert [x["status"] for x in m["history"]["dots"]] == [dash._rag(size(x["value"]), lim)
@@ -10435,7 +10435,11 @@ def test_model_risk_bullets_hold_in_every_chain_view(dash, chain_view, tmp_path)
         monitors = dash.load_model_risk()["monitors"]
     assert _check_bullets(dash, chain_view["pages"]["/model-risk"], monitors) >= 9
     rep = next(m for m in monitors if m["key"] == "vix_rep_gap")
-    assert rep["limits_apply"] is (rep["status"] != "info")
+    # the limits apply on a closing book only, also when today has no gap (status na)
+    newest = dash.artifacts.surface_sessions(chain_view["data"])[-1]
+    closing = _book_by_clock(_chain_of(chain_view["data"], newest), newest) == dash.desk_surface.BOOK_CLOSING
+    assert rep["limits_apply"] is closing
+    assert (rep["status"] == "info") is (not closing and rep["num"] is not None)
 
 
 def test_model_risk_values_link_to_their_evidence_and_the_evidence_links_back(dash, pages):
@@ -13202,7 +13206,7 @@ def test_model_risk_vix_gap_history_keeps_the_sign(dash):
             gaps[p.parent.name] = float(g)
     for dot in h["dots"]:
         assert dot["value"] == pytest.approx(gaps[dot["session"]], abs=1e-12)
-        assert dot["status"] == ("info" if row["status"] == "info" else dash.desk_monitor.rag(
+        assert dot["status"] == ("info" if not row["limits_apply"] else dash.desk_monitor.rag(
             abs(dot["value"]), dash.MONITOR_LIMITS["vix_rep_gap"]))
     if any(dot["value"] < 0 for dot in h["dots"]):
         assert "−" in h["range"]
