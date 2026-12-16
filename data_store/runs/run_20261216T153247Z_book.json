@@ -1,0 +1,90 @@
+{
+  "artifacts": {},
+  "backfill": {
+    "deferred": [
+      "2026-11-02",
+      "2026-10-30",
+      "2026-10-29",
+      "2026-10-28",
+      "2026-10-27",
+      "2026-10-26",
+      "2026-10-20",
+      "2026-10-16",
+      "2026-06-18",
+      "2026-05-29",
+      "2026-03-27",
+      "2026-03-24"
+    ],
+    "rebuilt": {
+      "2026-11-03": {
+        "surface": true
+      },
+      "2026-11-04": {
+        "surface": true
+      }
+    }
+  },
+  "calibration": {
+    "chain": {},
+    "reason": "calibration for session 2026-12-15 already exists",
+    "session": "2026-12-15",
+    "status": "exists"
+  },
+  "capture": {
+    "captures": {},
+    "reason": "the live option book at 2026-12-16 10:32 ET holds session 2026-12-16's quotes, not the last closed session 2026-12-15: refusing to store them as 2026-12-15 (calibrate after the 16:15 ET cutoff)",
+    "session": "2026-12-15",
+    "status": "skipped"
+  },
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-12-15",
+  "forward_ledger": {
+    "book": null,
+    "file": "ledger_2026-12-15.json",
+    "reason": "a ledger for 2026-12-15 is already registered",
+    "status": "exists"
+  },
+  "freeze": {
+    "ok": true,
+    "reason": "ok"
+  },
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "49833784564",
+    "sha": "05648627633c2f25a96dc0b818c7e98dab160090"
+  },
+  "headline_calibration": {
+    "age_sessions": 0,
+    "session": "2026-12-15"
+  },
+  "publish_blockers": [],
+  "publishable": true,
+  "run_utc": "2026-12-16T15:32:47+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-12-15",
+  "slot": "book",
+  "steps": [
+    "market",
+    "capture",
+    "calibrate",
+    "freeze"
+  ],
+  "timings_s": {
+    "backfill": 174.1,
+    "calibrate": 0.6,
+    "capture": 0.0,
+    "forward_ledger": 0.0,
+    "freeze": 21.2,
+    "market": 2.5,
+    "persist": 0.2,
+    "restore": 7.1,
+    "total": 206.2
+  },
+  "warnings": [
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)"
+  ]
+}
