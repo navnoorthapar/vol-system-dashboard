@@ -4353,7 +4353,10 @@ def test_a_calibration_smile_without_quotes_says_why_and_keeps_its_own_height(da
     """A simulated next session fitted an expiry its surface held no quotes for: that
     smile panel drew the Heston line alone, with no legend or note, and its row
     stretched it 108-157 px below its content (interact.mjs). It now says why it
-    has no quotes, and the smile grid aligns its panels to the top."""
+    has no quotes, and the smile grid aligns its panels to the top. The surface's
+    quotes at the fit's first anchor expiry are taken away; a session whose surface
+    lists none there already (the simulation of 2026-12-16 replays a Cboe book that
+    lists no 2026-12-30 expiry) is that case as it is."""
     first = dash.load_page2()["anchors_by_expiry"][0]["expiry"]
     real = dash.artifacts.load_surface
 
@@ -4362,7 +4365,6 @@ def test_a_calibration_smile_without_quotes_says_why_and_keeps_its_own_height(da
         if surf.get("state") != "ok":
             return surf
         res = surf["residuals"]
-        assert (res["expiry"] == first).any(), "the fit's first anchor expiry has no quotes already"
         return {**surf, "residuals": res[res["expiry"] != first]}
     monkeypatch.setattr(dash.artifacts, "load_surface", without_first_anchor)
     html = dash.app.test_client().get("/calibration").get_data(as_text=True)
