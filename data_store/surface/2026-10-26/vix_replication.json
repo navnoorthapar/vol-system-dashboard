@@ -24,7 +24,7 @@
  ],
  "gap_notes": [
   "The stored chain keeps 777 zero-bid lines; the zero-bid stop rule is applied as published.",
-  "The replication is timed at the book's quote time, 2026-10-26 22:33 ET, as Cboe times a calculation on the quotes standing then; the Cboe close it is compared with is the 16:15 ET print of 2026-10-26, so the gap includes the market's move between the two instants.",
+  "The book is the overnight (Global Trading Hours) book (no run of the close slot is recorded for the session), quoted at 2026-10-26 22:33 ET, 6.3 hours after the 16:15 ET print of 2026-10-26 it is compared with: the gap mixes the replication's error with the market's move overnight. The replication is timed at the book's quote time, as Cboe times a calculation on the quotes standing then.",
   "near-term 2026-11-20: 325 puts / 149 calls, strip K/F 0.467-1.161",
   "next-term 2026-11-27: 147 puts / 61 calls, strip K/F 0.441-1.167",
   "Model variance swaps at 30 days (k in [-3, 2], wings beyond the fitted K/F 0.70-1.30 extrapolated, so each inherits its model's wing bias): SVI-cal 17.79, SVI 17.93, eSSVI 17.15.",
@@ -728,7 +728,7 @@
   "method": "cboe_cmt_bounded_spline",
   "source": "The session close's curve: the U.S. Treasury par yield curve (CMT) of 2026-10-23, the newest before the session, the one Cboe computes the session's close with, at Cboe's tenors. Each term's rate is Cboe's bounded natural cubic spline at its expiration, in calendar days counted from that curve's date as Cboe's published sample counts them, the bond-equivalent yield taken to an annual percentage yield and then to continuous compounding (Cboe Volatility Index Mathematics Methodology sec. 2.1). A book timed after the close (in Global Trading Hours) keeps this curve and this day count, so each term's rate is the one the Cboe close it is compared with used; each term records the rate it used"
  },
- "report_version": 6,
+ "report_version": 8,
  "schema_version": 1,
  "session": "2026-10-26",
  "strip": [

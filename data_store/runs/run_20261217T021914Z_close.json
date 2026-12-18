@@ -1,0 +1,50 @@
+{
+  "artifacts": {},
+  "backfill": null,
+  "calibration": null,
+  "capture": {
+    "captures": {},
+    "reason": "the delayed feed shows the gth book of 2026-12-16 (quotes of 2026-12-16 21:04 ET), not its closing book: that stands from the 16:15 ET close to the 20:15 ET Global Trading Hours open; the book slot captures the book it finds",
+    "session": "2026-12-16",
+    "status": "skipped"
+  },
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-12-16",
+  "forward_ledger": null,
+  "freeze": null,
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "49958131646",
+    "sha": "5983a0d3a0e3cd01f113f5b415358de9eca45e38"
+  },
+  "headline_calibration": {
+    "age_sessions": 1,
+    "session": "2026-12-15"
+  },
+  "publish_blockers": [],
+  "publishable": false,
+  "run_utc": "2026-12-17T02:19:14+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-12-16",
+  "slot": "close",
+  "steps": [
+    "market",
+    "labels",
+    "closebook"
+  ],
+  "timings_s": {
+    "capture": 0.0,
+    "labels": 0.9,
+    "market": 4.1,
+    "persist": 0.1,
+    "restore": 3.8,
+    "total": 9.2
+  },
+  "warnings": [
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)"
+  ]
+}
