@@ -286,7 +286,7 @@
    },
    "n_quotes": 2913,
    "quote_time": null,
-   "report_version": 6,
+   "report_version": 8,
    "session": "2026-10-16",
    "source": "yfinance",
    "vix_gap_attribution": {
@@ -335,7 +335,7 @@
    },
    "n_quotes": 9011,
    "quote_time": "2026-10-21T03:32:10Z",
-   "report_version": 6,
+   "report_version": 8,
    "session": "2026-10-20",
    "source": "cboe",
    "vix_gap_attribution": {
