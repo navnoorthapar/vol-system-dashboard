@@ -9987,6 +9987,12 @@ def _assert_vx_changes_add_up(html: str, con: sqlite3.Connection) -> int:
         want = dict(con.execute("SELECT date, COALESCE(settle, close) FROM vix_futures_daily "
                                 "WHERE expiry_date = ? AND date IN (?, ?)", (expiry, last, prev)).fetchall())
         assert _dec(new) == Decimal(f"{want[last]:.4f}"), (expiry, new)
+        if prev not in want:
+            # a contract Cboe listed on the newest session (2027-09 the day after the
+            # 2026-12 contract's final settlement) has no earlier settlement: the row
+            # prints a dash, never a number, for it and for the change
+            assert (old, chg) == ("—", "—"), (expiry, old, chg)
+            continue
         assert _dec(old) == Decimal(f"{want[prev]:.4f}"), (expiry, old)
         assert _dec(chg) == _dec(new) - _dec(old), (month, new, old, chg)
         n += 1
