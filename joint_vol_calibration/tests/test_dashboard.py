@@ -4027,9 +4027,13 @@ def test_risk_delta_grid_is_the_otm_options_forward_delta(dash, pages):
         n_call += r.log_moneyness >= 0
     assert n_put
     assert n_call
-    # the 30-day, 30%-OTM put: a small negative delta, never the +0.99 the grid showed
+    # the 30-day, 30%-OTM put: a small negative delta, never the +0.99 the grid showed.
+    # deep_put["T"], not deep_put.T, which is the row's transpose: the helper read no T,
+    # left the stored e^{-qT} on, and with a negative q (2026-12-17's fit, q = -0.089)
+    # the spot delta 1.0037 read as a put delta of +0.0037.
     deep_put = g[(g["T_days"] == 30) & (g["log_moneyness"].round(2) == -0.30)].iloc[0]
-    assert dash.otm_forward_delta(deep_put.delta, deep_put.q, deep_put.T, deep_put.log_moneyness) < 0
+    assert dash.otm_forward_delta(deep_put["delta"], deep_put["q"], deep_put["T"],
+                                  deep_put["log_moneyness"]) < 0
     assert float(rows["30d"][0].replace("−", "-")) <= 0          # '−0.01' or '0.00', never '+0.99'
 
 
