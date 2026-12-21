@@ -1,13 +1,13 @@
 {
  "schema": "reproduce_status/1",
- "commit": "1952f1fdb867a0da36d1a65c0fe09ae11c9aa396",
- "run_url": "https://github.com/navnoorthapar/vol-system-dashboard/actions/runs/49449055095",
- "finished_utc": "2026-12-15T02:46:24+00:00",
+ "commit": "5a7ddd31ff578be042dea49f2054dd7f296a4a75",
+ "run_url": "https://github.com/navnoorthapar/vol-system-dashboard/actions/runs/50843300193",
+ "finished_utc": "2026-12-21T16:16:27+00:00",
  "full": false,
- "n_checks": 35,
- "n_ok": 35,
- "n_exact": 8,
- "max_deviation": 6.243693826637908e-07,
- "max_deviation_artifact": "calibration-2026-12-02: data_store/calibrations/joint_cal_2026-12-02.pkl",
+ "n_checks": 38,
+ "n_ok": 38,
+ "n_exact": 22,
+ "max_deviation": 3.691562791409392e-07,
+ "max_deviation_artifact": "calibration-2026-11-19: data_store/calibrations/joint_cal_2026-11-19.pkl",
  "failed": []
 }
