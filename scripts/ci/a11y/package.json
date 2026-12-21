@@ -8,6 +8,6 @@
   "scripts": { "check": "node a11y.mjs" },
   "devDependencies": {
     "axe-core": "4.14.1",
-    "playwright": "1.65.1"
+    "playwright": "1.65.2"
   }
 }
