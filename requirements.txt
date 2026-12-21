@@ -12,7 +12,7 @@
 #                (no sklearn/xgboost class pickles remain in data_store/)
 flask>=3.0,<4
 numpy>=2.0,<3
-pandas>=3.1.1,<4
+pandas>=3.1.2,<4
 pyarrow>=26.0.1
 scipy>=1.11,<2
 scikit-learn>=1.6,<2
@@ -41,6 +41,6 @@ PyYAML>=6.0.4,<7
 # certifi PYSEC-2026-4320 (2026-11-01: the bot's HTTPS downloads trusted a root
 # whose intermediates' keys were compromised; fixed in 2026.10.18).
 certifi>=2026.10.18
-idna>=3.15
+idna>=3.21
 urllib3>=2.8.0
 werkzeug>=3.1.9
