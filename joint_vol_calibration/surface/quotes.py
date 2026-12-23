@@ -427,6 +427,12 @@ def select_session_chain(session: str, spot: float, r_clean, *,
         raise FileNotFoundError(f"no stored SPX chain for {session}: {path}"
                                 + (f" (Cboe books refused: {'; '.join(refused)})" if refused else ""))
     raw = pd.read_parquet(path)
+    if "root" in raw.columns:
+        # the lines of roots whose settlement is known, as a Cboe book's are
+        # (stored_chain_from_capture): from 2026-12-21 Yahoo also lists SPXO
+        # (a stored chain from before C22 records no root: its lines are kept)
+        root = raw["root"].astype(str).str.strip().str.upper()
+        raw = raw[(root == "") | root.isin(list(db.ROOT_SETTLEMENT))].reset_index(drop=True)
     clean = oc.clean_option_chain(raw, session, spot, r_ref=r_clean)
     why = ("Yahoo chain requested" if source == "yahoo" else
            "no stored Cboe book of the session" if not caps else

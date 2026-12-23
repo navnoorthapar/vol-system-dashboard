@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from joint_vol_calibration.data import database as db
 from joint_vol_calibration.data import option_chain as oc
 
 FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "spx_chain_2026-10-16_subset.csv"
@@ -440,6 +441,27 @@ def test_am_lines_dropped_when_pm_lines_exist_and_am_only_gets_am_time():
     only_am = oc.clean_option_chain(am, "2026-09-23", S, r_ref=0.04)
     assert set(only_am.quotes["settlement"]) == {"AM"}
     assert only_am.quotes["time_to_expiry"].iloc[0] == pytest.approx((30 - 6.5 / 24) / 365.0)
+
+
+def test_lines_of_a_root_with_no_known_settlement_are_dropped():
+    """From 2026-12-21 Yahoo's chain also lists SPXO on the VIX-expiry Wednesdays,
+    on SPXW's strikes, and the cleaner took it for PM: on 2026-12-22 the surface
+    scored SPXO quotes in SPXW's place on both of those expiries. A line of a named
+    root whose settlement is not known is dropped, as from a Cboe book; a stored
+    chain that records no root keeps its lines (as PM)."""
+    S, F, D = 7700.0, 7720.0, 0.995
+    pm = _synthetic_chain(F, D, 30, root="SPXW")
+    spxo = _synthetic_chain(F, D, 30, root="SPXO", spread=0.4)
+    cc = oc.clean_option_chain(pd.concat([pm, spxo.iloc[::3]], ignore_index=True), "2026-09-23", S,
+                               r_ref=0.04)
+    assert set(cc.quotes["root"]) == {"SPXW"}
+    alone = oc.clean_option_chain(pm, "2026-09-23", S, r_ref=0.04)
+    pd.testing.assert_frame_equal(cc.quotes.reset_index(drop=True), alone.quotes.reset_index(drop=True))
+    unrooted = pm.drop(columns=["contractSymbol"]).assign(root="")
+    kept = oc.clean_option_chain(unrooted, "2026-09-23", S, r_ref=0.04)
+    assert len(kept.quotes) == len(alone.quotes)
+    assert set(kept.quotes["settlement"]) == {"PM"}
+    assert oc.KNOWN_ROOTS == frozenset(db.ROOT_SETTLEMENT)      # one list of known roots
 
 
 def test_fetch_downloads_only_selected_expiries():
