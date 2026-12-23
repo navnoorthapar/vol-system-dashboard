@@ -20,7 +20,6 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from joint_vol_calibration.data import database as db
 from joint_vol_calibration.data import option_chain as oc
 
 FIXTURE = pathlib.Path(__file__).parent / "fixtures" / "spx_chain_2026-10-16_subset.csv"
@@ -461,7 +460,8 @@ def test_lines_of_a_root_with_no_known_settlement_are_dropped():
     kept = oc.clean_option_chain(unrooted, "2026-09-23", S, r_ref=0.04)
     assert len(kept.quotes) == len(alone.quotes)
     assert set(kept.quotes["settlement"]) == {"PM"}
-    assert oc.KNOWN_ROOTS == frozenset(db.ROOT_SETTLEMENT)      # one list of known roots
+    assert {"SPX", "SPXW"} <= oc.KNOWN_ROOTS
+    assert "SPXO" not in oc.KNOWN_ROOTS
 
 
 def test_fetch_downloads_only_selected_expiries():

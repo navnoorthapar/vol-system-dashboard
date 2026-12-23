@@ -494,7 +494,7 @@ def _normalise(raw: pd.DataFrame) -> pd.DataFrame:
 # chain also lists SPXO (2026-11-16 on; 111 lines on 2026-12-21 and 2026-12-22) on
 # the VIX-expiry Wednesdays, on SPXW's strikes, and the cleaner took it for PM, so
 # the fit and the surface could score an SPXO quote in SPXW's place.
-KNOWN_ROOTS = frozenset({"SPX", "SPXW", "VIX", "VIXW"})
+KNOWN_ROOTS = frozenset(_db.ROOT_SETTLEMENT)
 
 
 def _resolve_settlement(df: pd.DataFrame) -> pd.DataFrame:
