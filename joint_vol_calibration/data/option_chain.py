@@ -488,11 +488,22 @@ def _normalise(raw: pd.DataFrame) -> pd.DataFrame:
     return out[out["right"].isin(["C", "P"])].reset_index(drop=True)
 
 
+# Roots whose settlement is known (database.ROOT_SETTLEMENT): SPX AM, SPXW PM and
+# the VIX roots of a VIX book. A line of any other named root is dropped, as the
+# surface drops it from a Cboe book (quotes.stored_chain_from_capture): Yahoo's SPX
+# chain also lists SPXO (2026-11-16 on; 111 lines on 2026-12-21 and 2026-12-22) on
+# the VIX-expiry Wednesdays, on SPXW's strikes, and the cleaner took it for PM, so
+# the fit and the surface could score an SPXO quote in SPXW's place.
+KNOWN_ROOTS = frozenset(_db.ROOT_SETTLEMENT)
+
+
 def _resolve_settlement(df: pd.DataFrame) -> pd.DataFrame:
     """One settlement style per expiry: keep PM (SPXW) lines when an expiry has
     any; an AM-only expiry keeps its AM lines (T measured to 09:30 ET).
-    Rows with an unknown root are treated as PM (stored pre-C22 snapshots)."""
-    df = df.copy()
+    Rows with an unknown root are treated as PM (stored pre-C22 snapshots);
+    rows of a named root whose settlement is not known (SPXO) are dropped."""
+    root = df["root"].astype(str).str.strip().str.upper()
+    df = df[(root == "") | root.isin(KNOWN_ROOTS)].copy()
     df["settlement"] = np.where(df["root"] == "SPX", "AM", "PM")
     has_pm = df.groupby("expiry")["settlement"].transform(lambda s: (s == "PM").any())
     keep = (df["settlement"] == "PM") | ~has_pm
