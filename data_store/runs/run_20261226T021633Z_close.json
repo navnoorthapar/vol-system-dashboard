@@ -1,0 +1,50 @@
+{
+  "artifacts": {},
+  "backfill": null,
+  "calibration": null,
+  "capture": {
+    "captures": {},
+    "reason": "NYSE holiday 2026-12-25 lies between session 2026-12-24 and 2026-12-25 21:16 ET: the live book is not session 2026-12-24's (Global Trading Hours after a holiday trade for the next session); refusing to store it as 2026-12-24",
+    "session": "2026-12-24",
+    "status": "skipped"
+  },
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-12-24",
+  "forward_ledger": null,
+  "freeze": null,
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "51882633941",
+    "sha": "d5543e4aba90bed77a2b279ea7eff91c4ea50684"
+  },
+  "headline_calibration": {
+    "age_sessions": 1,
+    "session": "2026-12-23"
+  },
+  "publish_blockers": [],
+  "publishable": false,
+  "run_utc": "2026-12-26T02:16:33+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-12-24",
+  "slot": "close",
+  "steps": [
+    "market",
+    "labels",
+    "closebook"
+  ],
+  "timings_s": {
+    "capture": 0.0,
+    "labels": 0.9,
+    "market": 6.4,
+    "persist": 0.1,
+    "restore": 4.9,
+    "total": 12.6
+  },
+  "warnings": [
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)"
+  ]
+}
