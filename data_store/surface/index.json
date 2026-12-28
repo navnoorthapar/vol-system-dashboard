@@ -2163,52 +2163,52 @@
     "essvi": {
      "butterfly_violations": 0,
      "calendar_violations": 0,
-     "common_oos_median_abs_hs": 5.646690177,
-     "inside_spread_pct": 15.30179445,
-     "median_abs_hs": 5.565260876,
-     "oos_inside_spread_pct": 14.84076433,
-     "oos_rmse_vp": 1.290795882,
-     "rmse_vp": 1.208956315
+     "common_oos_median_abs_hs": 5.675274532,
+     "inside_spread_pct": 15.30108588,
+     "median_abs_hs": 5.629271882,
+     "oos_inside_spread_pct": 14.83622351,
+     "oos_rmse_vp": 1.293995927,
+     "rmse_vp": 1.211378219
     },
     "heston_v2": {
      "butterfly_violations": 0,
      "calendar_violations": 0,
-     "common_oos_median_abs_hs": 16.10496266,
-     "inside_spread_pct": 2.740619902,
-     "median_abs_hs": 16.10496266,
-     "oos_inside_spread_pct": 2.690136167,
-     "oos_rmse_vp": 1.25557114,
-     "rmse_vp": 1.255875714
+     "common_oos_median_abs_hs": 16.21798055,
+     "inside_spread_pct": 2.698256005,
+     "median_abs_hs": 16.18147817,
+     "oos_inside_spread_pct": 2.646566164,
+     "oos_rmse_vp": 1.258082202,
+     "rmse_vp": 1.258344204
     },
     "svi": {
      "butterfly_violations": 0,
      "calendar_violations": 20,
-     "common_oos_median_abs_hs": 1.983929901,
-     "inside_spread_pct": 28.15660685,
-     "median_abs_hs": 1.934333643,
-     "oos_inside_spread_pct": 27.00636943,
-     "oos_rmse_vp": 0.7986775791,
-     "rmse_vp": 0.5898354039
+     "common_oos_median_abs_hs": 1.989672914,
+     "inside_spread_pct": 28.10134913,
+     "median_abs_hs": 1.952585941,
+     "oos_inside_spread_pct": 26.91072575,
+     "oos_rmse_vp": 0.8015508696,
+     "rmse_vp": 0.5916648987
     },
     "svi_cal": {
      "butterfly_violations": 0,
      "calendar_violations": 0,
-     "common_oos_median_abs_hs": 1.996708173,
-     "inside_spread_pct": 28.22185971,
-     "median_abs_hs": 1.976772588,
-     "oos_inside_spread_pct": 27.00636943,
-     "oos_rmse_vp": 0.7994774042,
-     "rmse_vp": 0.5913820982
+     "common_oos_median_abs_hs": 2.019590433,
+     "inside_spread_pct": 28.00263244,
+     "median_abs_hs": 2.000470121,
+     "oos_inside_spread_pct": 26.84649968,
+     "oos_rmse_vp": 0.8026787444,
+     "rmse_vp": 0.5938864376
     }
    },
-   "n_quotes": 3065,
+   "n_quotes": 3039,
    "quote_time": null,
    "report_version": 8,
    "session": "2026-12-23",
    "source": "yfinance",
    "vix_gap_attribution": {
-    "residual_pts": 0.2596453101,
-    "truncation_pts": 0.014456308
+    "residual_pts": 0.2581507787,
+    "truncation_pts": 0.01595083946
    },
    "vix_method": "cboe_rules",
    "vix_official": 15.68,
