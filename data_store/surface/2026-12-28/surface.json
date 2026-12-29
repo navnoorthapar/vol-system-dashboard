@@ -1,0 +1,2318 @@
+{
+ "arbitrage": {
+  "calendar_total_variance_mid": {
+   "method": "earlier mid total variance vs the later expiry's mid total variance interpolated linearly in k (diagnostic, not a certificate)",
+   "n_crossing": 20,
+   "n_pairs_crossing": 3,
+   "n_points": 2831,
+   "tolerance_total_variance": 1e-08,
+   "worst_pairs": [
+    {
+     "earlier": "2027-06-30",
+     "later": "2027-07-16",
+     "min_dw": -0.02221795787,
+     "n_crossing": 10,
+     "n_points": 363
+    },
+    {
+     "earlier": "2027-03-31",
+     "later": "2027-04-16",
+     "min_dw": -0.02041290352,
+     "n_crossing": 9,
+     "n_points": 436
+    },
+    {
+     "earlier": "2027-06-17",
+     "later": "2027-06-30",
+     "min_dw": -7.206802559e-05,
+     "n_crossing": 1,
+     "n_points": 122
+    }
+   ]
+  },
+  "constraint_set": "CRW 2020 Table 1: C1-C3 per expiry; C4, C5 and C6 (C6.1 a/b/c and the nearest-neighbour chord) between consecutive expiries only; see arbitrage.py",
+  "executable_arbitrage_certificate": {
+   "any_single_row_executable": true,
+   "bid_ask_box_feasible": false,
+   "distance": 898.9629617,
+   "executable_arbitrage": true,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "n_outside": 56,
+   "status": 0,
+   "tolerance_index_points": 1e-07
+  },
+  "executable_violations": {
+   "C1_outright": 0,
+   "C2_vertical_bound": 0,
+   "C2_vertical_spread": 26,
+   "C3_vertical_butterfly": 37,
+   "C4_calendar_spread": 0,
+   "C5_calendar_vertical_spread": 10,
+   "C6_calendar_butterfly": 20
+  },
+  "largest_mid_violations": [
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 6640.0,
+      "weight": 0.5
+     },
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 6645.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 6650.0,
+      "weight": 0.5
+     }
+    ],
+    "shortfall_index_points": 128.9397828,
+    "type": "C3_vertical_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-06-30",
+      "right": "P",
+      "strike": 6540.0,
+      "weight": 0.6666666667
+     },
+     {
+      "expiry": "2027-06-30",
+      "right": "P",
+      "strike": 6545.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-06-30",
+      "right": "P",
+      "strike": 6555.0,
+      "weight": 0.3333333333
+     }
+    ],
+    "shortfall_index_points": 128.8699357,
+    "type": "C3_vertical_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 6640.0,
+      "weight": 1.0
+     },
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 6645.0,
+      "weight": -1.0
+     }
+    ],
+    "shortfall_index_points": 124.3753416,
+    "type": "C2_vertical_spread"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-06-30",
+      "right": "P",
+      "strike": 6540.0,
+      "weight": 1.0
+     },
+     {
+      "expiry": "2027-06-30",
+      "right": "P",
+      "strike": 6545.0,
+      "weight": -1.0
+     }
+    ],
+    "shortfall_index_points": 123.4374452,
+    "type": "C2_vertical_spread"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-06-30",
+      "right": "P",
+      "strike": 6545.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-07-16",
+      "right": "P",
+      "strike": 6550.0,
+      "weight": 0.5986174126
+     },
+     {
+      "expiry": "2027-07-16",
+      "right": "P",
+      "strike": 6575.0,
+      "weight": 0.4013825874
+     }
+    ],
+    "shortfall_index_points": 119.527339,
+    "type": "C6_calendar_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 6645.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-04-16",
+      "right": "P",
+      "strike": 6650.0,
+      "weight": 0.8734817214
+     },
+     {
+      "expiry": "2027-04-16",
+      "right": "P",
+      "strike": 6725.0,
+      "weight": 0.1265182786
+     }
+    ],
+    "shortfall_index_points": 114.9202764,
+    "type": "C6_calendar_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-06-30",
+      "right": "P",
+      "strike": 6545.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-07-16",
+      "right": "P",
+      "strike": 6550.0,
+      "weight": 1.0
+     }
+    ],
+    "shortfall_index_points": 110.8100857,
+    "type": "C5_calendar_vertical_spread"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 6645.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-04-16",
+      "right": "P",
+      "strike": 6650.0,
+      "weight": 1.0
+     }
+    ],
+    "shortfall_index_points": 106.3775358,
+    "type": "C5_calendar_vertical_spread"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 8830.0,
+      "weight": 0.6666666667
+     },
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 8835.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 8845.0,
+      "weight": 0.3333333333
+     }
+    ],
+    "shortfall_index_points": 102.2211664,
+    "type": "C3_vertical_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 8830.0,
+      "weight": 1.0
+     },
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 8835.0,
+      "weight": -1.0
+     }
+    ],
+    "shortfall_index_points": 102.0860649,
+    "type": "C2_vertical_spread"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 8835.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-07-16",
+      "right": "C",
+      "strike": 8775.0,
+      "weight": 0.7529386477
+     },
+     {
+      "expiry": "2027-07-16",
+      "right": "C",
+      "strike": 9100.0,
+      "weight": 0.2470613523
+     }
+    ],
+    "shortfall_index_points": 98.94281528,
+    "type": "C6_calendar_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 8835.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-07-16",
+      "right": "C",
+      "strike": 8775.0,
+      "weight": 1.0
+     }
+    ],
+    "shortfall_index_points": 96.81452852,
+    "type": "C5_calendar_vertical_spread"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2028-01-21",
+      "right": "P",
+      "strike": 5650.0,
+      "weight": 0.5
+     },
+     {
+      "expiry": "2028-01-21",
+      "right": "P",
+      "strike": 5675.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2028-01-21",
+      "right": "P",
+      "strike": 5700.0,
+      "weight": 0.5
+     }
+    ],
+    "shortfall_index_points": 65.48816214,
+    "type": "C3_vertical_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5815.0,
+      "weight": 0.5
+     },
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5820.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5825.0,
+      "weight": 0.5
+     }
+    ],
+    "shortfall_index_points": 63.16759705,
+    "type": "C3_vertical_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5785.0,
+      "weight": 0.5
+     },
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5790.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5795.0,
+      "weight": 0.5
+     }
+    ],
+    "shortfall_index_points": 61.39748825,
+    "type": "C3_vertical_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2028-01-21",
+      "right": "P",
+      "strike": 5500.0,
+      "weight": 0.5
+     },
+     {
+      "expiry": "2028-01-21",
+      "right": "P",
+      "strike": 5525.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2028-01-21",
+      "right": "P",
+      "strike": 5550.0,
+      "weight": 0.5
+     }
+    ],
+    "shortfall_index_points": 58.511585,
+    "type": "C3_vertical_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5815.0,
+      "weight": 1.0
+     },
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5820.0,
+      "weight": -1.0
+     }
+    ],
+    "shortfall_index_points": 58.27442136,
+    "type": "C2_vertical_spread"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5790.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5795.0,
+      "weight": 0.3437376354
+     },
+     {
+      "expiry": "2027-04-16",
+      "right": "P",
+      "strike": 5800.0,
+      "weight": 0.6562623646
+     }
+    ],
+    "shortfall_index_points": 57.41764288,
+    "type": "C6_calendar_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5820.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-04-16",
+      "right": "P",
+      "strike": 5800.0,
+      "weight": 0.6730997312
+     },
+     {
+      "expiry": "2027-04-16",
+      "right": "P",
+      "strike": 5900.0,
+      "weight": 0.3269002688
+     }
+    ],
+    "shortfall_index_points": 56.88706987,
+    "type": "C6_calendar_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5785.0,
+      "weight": 1.0
+     },
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5790.0,
+      "weight": -1.0
+     }
+    ],
+    "shortfall_index_points": 56.50431255,
+    "type": "C2_vertical_spread"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5790.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-04-16",
+      "right": "P",
+      "strike": 5800.0,
+      "weight": 0.9737538563
+     },
+     {
+      "expiry": "2027-04-16",
+      "right": "P",
+      "strike": 5900.0,
+      "weight": 0.02624614372
+     }
+    ],
+    "shortfall_index_points": 55.31572479,
+    "type": "C6_calendar_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-03-31",
+      "right": "P",
+      "strike": 5790.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-04-16",
+      "right": "P",
+      "strike": 5800.0,
+      "weight": 1.0
+     }
+    ],
+    "shortfall_index_points": 52.77012468,
+    "type": "C5_calendar_vertical_spread"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2028-01-21",
+      "right": "P",
+      "strike": 5650.0,
+      "weight": 1.0
+     },
+     {
+      "expiry": "2028-01-21",
+      "right": "P",
+      "strike": 5675.0,
+      "weight": -1.0
+     }
+    ],
+    "shortfall_index_points": 43.58260325,
+    "type": "C2_vertical_spread"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 9010.0,
+      "weight": 0.3333333333
+     },
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 9020.0,
+      "weight": -1.0
+     },
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 9025.0,
+      "weight": 0.6666666667
+     }
+    ],
+    "shortfall_index_points": 42.03345171,
+    "type": "C3_vertical_butterfly"
+   },
+   {
+    "executable": true,
+    "legs": [
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 9010.0,
+      "weight": 1.0
+     },
+     {
+      "expiry": "2027-06-30",
+      "right": "C",
+      "strike": 9020.0,
+      "weight": -1.0
+     }
+    ],
+    "shortfall_index_points": 40.98641515,
+    "type": "C2_vertical_spread"
+   }
+  ],
+  "max_mid_violation_index_points": {
+   "C1_outright": 0.0,
+   "C2_vertical_bound": 0.0,
+   "C2_vertical_spread": 124.3753416,
+   "C3_vertical_butterfly": 128.9397828,
+   "C4_calendar_spread": 0.0,
+   "C5_calendar_vertical_spread": 110.8100857,
+   "C6_calendar_butterfly": 119.527339
+  },
+  "mid_violations": {
+   "C1_outright": 0,
+   "C2_vertical_bound": 0,
+   "C2_vertical_spread": 27,
+   "C3_vertical_butterfly": 716,
+   "C4_calendar_spread": 0,
+   "C5_calendar_vertical_spread": 13,
+   "C6_calendar_butterfly": 27
+  },
+  "mid_violations_gt_tick": {
+   "C1_outright": 0,
+   "C2_vertical_bound": 0,
+   "C2_vertical_spread": 27,
+   "C3_vertical_butterfly": 372,
+   "C4_calendar_spread": 0,
+   "C5_calendar_vertical_spread": 13,
+   "C6_calendar_butterfly": 25
+  },
+  "n_quotes": 2986,
+  "n_quotes_in_executable_violation": 119,
+  "n_quotes_in_mid_violation": 1771,
+  "n_rows": {
+   "C1_outright": 18,
+   "C2_vertical_bound": 18,
+   "C2_vertical_spread": 2986,
+   "C3_vertical_butterfly": 2968,
+   "C4_calendar_spread": 0,
+   "C5_calendar_vertical_spread": 2841,
+   "C6_calendar_butterfly": 8213
+  },
+  "quotes_repaired_outside_spread": {
+   "by_expiry": {
+    "2027-02-19": 1,
+    "2027-02-26": 2,
+    "2027-03-31": 24,
+    "2027-06-30": 27,
+    "2028-01-21": 2
+   },
+   "largest": [
+    {
+     "T_days": 184.0,
+     "ask": 236.5,
+     "bid": 234.3,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.0703615755,
+     "mid": 235.4,
+     "mid_iv": 0.3123951445,
+     "repair_dprice": -128.72,
+     "repair_dprice_half_spreads": 117.0181818,
+     "right": "P",
+     "strike": 6545.0
+    },
+    {
+     "T_days": 93.0,
+     "ask": 182.6,
+     "bid": 180.1,
+     "expiry": "2027-03-31",
+     "half_spread_vp": 0.1124992027,
+     "mid": 181.35,
+     "mid_iv": 0.3478749689,
+     "repair_dprice": -127.15,
+     "repair_dprice_half_spreads": 101.72,
+     "right": "P",
+     "strike": 6645.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 109.1,
+     "bid": 108.0,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.03958715616,
+     "mid": 108.55,
+     "mid_iv": 0.2231141078,
+     "repair_dprice": -100.625,
+     "repair_dprice_half_spreads": 182.9545455,
+     "right": "C",
+     "strike": 8835.0
+    },
+    {
+     "T_days": 388.7291667,
+     "ask": 176.2,
+     "bid": 171.2,
+     "expiry": "2028-01-21",
+     "half_spread_vp": 0.1577609388,
+     "mid": 173.7,
+     "mid_iv": 0.3100433976,
+     "repair_dprice": -63.03333333,
+     "repair_dprice_half_spreads": 25.21333333,
+     "right": "P",
+     "strike": 5675.0
+    },
+    {
+     "T_days": 93.0,
+     "ask": 81.7,
+     "bid": 80.5,
+     "expiry": "2027-03-31",
+     "half_spread_vp": 0.09211431659,
+     "mid": 81.1,
+     "mid_iv": 0.4224449183,
+     "repair_dprice": -62.2,
+     "repair_dprice_half_spreads": 103.6666667,
+     "right": "P",
+     "strike": 5820.0
+    },
+    {
+     "T_days": 93.0,
+     "ask": 79.3,
+     "bid": 78.2,
+     "expiry": "2027-03-31",
+     "half_spread_vp": 0.08632038125,
+     "mid": 78.75,
+     "mid_iv": 0.4252380196,
+     "repair_dprice": -60.45,
+     "repair_dprice_half_spreads": 109.9090909,
+     "right": "P",
+     "strike": 5790.0
+    },
+    {
+     "T_days": 388.7291667,
+     "ask": 157.6,
+     "bid": 152.9,
+     "expiry": "2028-01-21",
+     "half_spread_vp": 0.160105797,
+     "mid": 155.25,
+     "mid_iv": 0.3164553238,
+     "repair_dprice": -56.2,
+     "repair_dprice_half_spreads": 23.91489362,
+     "right": "P",
+     "strike": 5525.0
+    },
+    {
+     "T_days": 93.0,
+     "ask": 62.1,
+     "bid": 60.5,
+     "expiry": "2027-03-31",
+     "half_spread_vp": 0.143644084,
+     "mid": 61.3,
+     "mid_iv": 0.4128463391,
+     "repair_dprice": -44.47692308,
+     "repair_dprice_half_spreads": 55.59615385,
+     "right": "P",
+     "strike": 5710.0
+    },
+    {
+     "T_days": 93.0,
+     "ask": 61.7,
+     "bid": 60.1,
+     "expiry": "2027-03-31",
+     "half_spread_vp": 0.1443115096,
+     "mid": 60.9,
+     "mid_iv": 0.4131573091,
+     "repair_dprice": -44.16153846,
+     "repair_dprice_half_spreads": 55.20192308,
+     "right": "P",
+     "strike": 5705.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 46.5,
+     "bid": 45.5,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.0529386152,
+     "mid": 46.0,
+     "mid_iv": 0.1872605513,
+     "repair_dprice": -41.7,
+     "repair_dprice_half_spreads": 83.4,
+     "right": "C",
+     "strike": 9020.0
+    },
+    {
+     "T_days": 93.0,
+     "ask": 57.6,
+     "bid": 56.2,
+     "expiry": "2027-03-31",
+     "half_spread_vp": 0.1331380917,
+     "mid": 56.9,
+     "mid_iv": 0.4191116654,
+     "repair_dprice": -41.23692308,
+     "repair_dprice_half_spreads": 58.90989011,
+     "right": "P",
+     "strike": 5640.0
+    },
+    {
+     "T_days": 93.0,
+     "ask": 35.8,
+     "bid": 35.2,
+     "expiry": "2027-03-31",
+     "half_spread_vp": 0.06932477703,
+     "mid": 35.5,
+     "mid_iv": 0.3569569441,
+     "repair_dprice": -18.33846154,
+     "repair_dprice_half_spreads": 61.12820513,
+     "right": "P",
+     "strike": 5730.0
+    },
+    {
+     "T_days": 93.0,
+     "ask": 34.5,
+     "bid": 33.8,
+     "expiry": "2027-03-31",
+     "half_spread_vp": 0.08481722338,
+     "mid": 34.15,
+     "mid_iv": 0.3678162308,
+     "repair_dprice": -18.24230769,
+     "repair_dprice_half_spreads": 52.12087912,
+     "right": "P",
+     "strike": 5655.0
+    },
+    {
+     "T_days": 93.0,
+     "ask": 36.2,
+     "bid": 35.5,
+     "expiry": "2027-03-31",
+     "half_spread_vp": 0.07897556707,
+     "mid": 35.85,
+     "mid_iv": 0.3484137641,
+     "repair_dprice": -17.75,
+     "repair_dprice_half_spreads": 50.71428571,
+     "right": "P",
+     "strike": 5780.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 18.9,
+     "bid": 17.8,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.08556503407,
+     "mid": 18.35,
+     "mid_iv": 0.1344500247,
+     "repair_dprice": -9.525,
+     "repair_dprice_half_spreads": 17.31818182,
+     "right": "C",
+     "strike": 8795.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 88.4,
+     "bid": 87.3,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.0347126345,
+     "mid": 87.85,
+     "mid_iv": 0.1323960915,
+     "repair_dprice": -8.15,
+     "repair_dprice_half_spreads": 14.81818182,
+     "right": "C",
+     "strike": 8145.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 14.8,
+     "bid": 13.8,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.09181200154,
+     "mid": 14.3,
+     "mid_iv": 0.1337118049,
+     "repair_dprice": -7.275,
+     "repair_dprice_half_spreads": 14.55,
+     "right": "C",
+     "strike": 8875.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 14.0,
+     "bid": 13.1,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.08579534553,
+     "mid": 13.55,
+     "mid_iv": 0.1337832706,
+     "repair_dprice": -6.975,
+     "repair_dprice_half_spreads": 15.5,
+     "right": "C",
+     "strike": 8895.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 14.3,
+     "bid": 13.1,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.1107486376,
+     "mid": 13.7,
+     "mid_iv": 0.1288897064,
+     "repair_dprice": -5.55,
+     "repair_dprice_half_spreads": 9.25,
+     "right": "C",
+     "strike": 8825.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 11.1,
+     "bid": 10.0,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.1220169009,
+     "mid": 10.55,
+     "mid_iv": 0.1290712411,
+     "repair_dprice": -4.425,
+     "repair_dprice_half_spreads": 8.045454545,
+     "right": "C",
+     "strike": 8915.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 9.8,
+     "bid": 8.8,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.1213088774,
+     "mid": 9.3,
+     "mid_iv": 0.1289686077,
+     "repair_dprice": -4.0,
+     "repair_dprice_half_spreads": 8.0,
+     "right": "C",
+     "strike": 8955.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 113.3,
+     "bid": 112.3,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.03799368572,
+     "mid": 112.8,
+     "mid_iv": 0.2231106727,
+     "repair_dprice": -2.7,
+     "repair_dprice_half_spreads": 5.4,
+     "right": "P",
+     "strike": 6575.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 109.2,
+     "bid": 108.2,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.03893689324,
+     "mid": 108.7,
+     "mid_iv": 0.2254082099,
+     "repair_dprice": -2.58,
+     "repair_dprice_half_spreads": 5.16,
+     "right": "P",
+     "strike": 6540.0
+    },
+    {
+     "T_days": 184.0,
+     "ask": 107.5,
+     "bid": 106.5,
+     "expiry": "2027-06-30",
+     "half_spread_vp": 0.03935097351,
+     "mid": 107.0,
+     "mid_iv": 0.226400556,
+     "repair_dprice": -2.56,
+     "repair_dprice_half_spreads": 5.12,
+     "right": "P",
+     "strike": 6525.0
+    },
+    {
+     "T_days": 93.0,
+     "ask": 32.4,
+     "bid": 31.8,
+     "expiry": "2027-03-31",
+     "half_spread_vp": 0.05987867692,
+     "mid": 32.1,
+     "mid_iv": 0.2633589447,
+     "repair_dprice": -2.485714286,
+     "repair_dprice_half_spreads": 8.285714286,
+     "right": "P",
+     "strike": 6205.0
+    }
+   ],
+   "n": 56
+  },
+  "repair": {
+   "delta0_index_points": 1.688344548e-05,
+   "max_abs_dprice": 128.72,
+   "max_abs_dprice_half_spreads": 182.9545455,
+   "max_row_shortfall_after": 1.136868377e-12,
+   "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)",
+   "n_perturbed": 1191,
+   "n_perturbed_outside_spread": 56,
+   "objective": 898.9692103,
+   "status": 0,
+   "sum_abs_dprice": 1030.091179
+  }
+ },
+ "fit_set": {
+  "half_spread_floor_vp_in_weights": 0.05,
+  "n": 1473,
+  "n_universe": 2986,
+  "rule": "alternate strikes per expiry (even positions by strike), minus quotes the l1-BA repair moves outside their spread"
+ },
+ "inputs": {
+  "book_state": null,
+  "chain": "data_store/options/spx_2026-12-28.parquet",
+  "chain_rows": 6292,
+  "chain_sha256": "4660b4249f69932399c0b71a68257fbd8ea0bd3ee81eedcde6895bd32f3f2e35",
+  "closing_book_refusal": null,
+  "closing_book_run": "skipped",
+  "closing_books": 0,
+  "fetched_at": "2026-12-29T09:51:51Z",
+  "near_atm_two_sided_share": 1.0,
+  "quote_time": null,
+  "r_ref_cc": 0.04445095746,
+  "r_ref_source": "Treasury zero curve 2026-12-28 (bills + par curve, cc): r(91d) 4.4451%, r(1y) 4.7018%",
+  "raw_sha256": null,
+  "refused_books": [],
+  "source": "yfinance",
+  "source_reason": "no stored Cboe book of the session; the session's Yahoo chain (the calibration's download) is the fallback",
+  "spot": 7418.970215,
+  "t_origin": "2026-12-28T16:00:00-05:00",
+  "t_origin_basis": "session close 16:00 ET"
+ },
+ "report_version": 8,
+ "schema_version": 1,
+ "session": "2026-12-28",
+ "surfaces": {
+  "essvi": {
+   "analytic_conditions": {
+    "butterfly_gj_curvature_min": 0.0007006148937,
+    "butterfly_lee_wing_min": 3.700323067,
+    "butterfly_ok": true,
+    "calendar_ok_on_check_grid": true,
+    "monotone_A_increment_min": 6.938893904e-18,
+    "monotone_B_increment_min": 0.001688163635,
+    "monotone_theta_increment_min": 5.306425481e-05,
+    "slice_ordering_min_dw": 3.407778836e-05
+   },
+   "analytic_g_min_k_-3_to_2": 0.2511339328,
+   "dense_grid": {
+    "butterfly_min_per_DF": 2.28959688e-09,
+    "butterfly_points": 3582,
+    "butterfly_violating_expiries": [],
+    "butterfly_violations": 0,
+    "calendar_min_dw": 3.407900362e-05,
+    "calendar_points": 3417,
+    "calendar_violating_pairs": [],
+    "calendar_violations": 0,
+    "call_spread_slope_violations": 0,
+    "grid_points_per_expiry": 201,
+    "nonfinite_iv_points": 0,
+    "tolerances": {
+     "butterfly_per_DF": 1e-09,
+     "calendar_total_variance": 1e-10
+    }
+   },
+   "description": "eSSVI global surface (theta, psi, rho per expiry); Gatheral-Jacquier butterfly conditions, monotone theta and wing slopes, and slice ordering certified on a 4,001-point k-grid; inverse half-spread weights",
+   "fit": {
+    "h_floor_vp": 0.05,
+    "max_constraint_violation": 0.0,
+    "message": "Optimization terminated successfully",
+    "n_quotes": 1473,
+    "n_slices": 18,
+    "nfev": 171,
+    "nit": 125,
+    "objective": 50.25721414,
+    "objective_start": 143.8069172,
+    "ordering_check_violations": 0,
+    "ordering_rounds": 1,
+    "ordering_rows": 408,
+    "success": true
+   },
+   "metrics": {
+    "all": {
+     "inside_spread_pct": 15.53918285,
+     "mean_error_vp": -0.290487374,
+     "median_abs_hs": 4.793961266,
+     "median_abs_vp": 0.2384835946,
+     "n": 2986,
+     "rmse_hs": 11.13587402,
+     "rmse_outside_spread_vp": 1.300144759,
+     "rmse_vp": 1.377861958,
+     "within_2hs_pct": 27.19356999
+    },
+    "excluding_arbitrage_flagged": {
+     "inside_spread_pct": 15.83617747,
+     "mean_error_vp": -0.2420363826,
+     "median_abs_hs": 4.754318921,
+     "median_abs_vp": 0.2356332352,
+     "n": 2930,
+     "rmse_hs": 7.442532899,
+     "rmse_outside_spread_vp": 1.12657907,
+     "rmse_vp": 1.212540951,
+     "within_2hs_pct": 27.67918089
+    },
+    "in_sample": {
+     "inside_spread_pct": 16.02172437,
+     "mean_error_vp": -0.2596134649,
+     "median_abs_hs": 4.811508707,
+     "median_abs_vp": 0.2373774048,
+     "n": 1473,
+     "rmse_hs": 7.586119736,
+     "rmse_outside_spread_vp": 1.166470331,
+     "rmse_vp": 1.253030699,
+     "within_2hs_pct": 27.15546504
+    },
+    "out_of_sample": {
+     "inside_spread_pct": 15.06939855,
+     "mean_error_vp": -0.3205450529,
+     "median_abs_hs": 4.787838045,
+     "median_abs_vp": 0.2399991933,
+     "n": 1513,
+     "rmse_hs": 13.7371456,
+     "rmse_outside_spread_vp": 1.418232238,
+     "rmse_vp": 1.489375259,
+     "within_2hs_pct": 27.23066755
+    }
+   },
+   "params": {
+    "model": "eSSVI",
+    "slices": [
+     {
+      "T": 0.0301369863,
+      "atm_vol": 0.1088445451,
+      "expiry": "2027-01-08",
+      "psi": 0.02281988592,
+      "rho": -0.3970942087,
+      "theta": 0.0003570369455
+     },
+     {
+      "T": 0.03835616438,
+      "atm_vol": 0.1042405158,
+      "expiry": "2027-01-11",
+      "psi": 0.02626956815,
+      "rho": -0.3702507718,
+      "theta": 0.0004167813476
+     },
+     {
+      "T": 0.04109589041,
+      "atm_vol": 0.106924785,
+      "expiry": "2027-01-12",
+      "psi": 0.02788772137,
+      "rho": -0.3834366703,
+      "theta": 0.0004698456024
+     },
+     {
+      "T": 0.07945205479,
+      "atm_vol": 0.1141226305,
+      "expiry": "2027-01-26",
+      "psi": 0.04005382347,
+      "rho": -0.5074731363,
+      "theta": 0.001034781558
+     },
+     {
+      "T": 0.08219178082,
+      "atm_vol": 0.1177583535,
+      "expiry": "2027-01-27",
+      "psi": 0.04098543585,
+      "rho": -0.5143971324,
+      "theta": 0.001139755877
+     },
+     {
+      "T": 0.08493150685,
+      "atm_vol": 0.1202648313,
+      "expiry": "2027-01-28",
+      "psi": 0.04387839239,
+      "rho": -0.4715399681,
+      "theta": 0.001228417861
+     },
+     {
+      "T": 0.1452054795,
+      "atm_vol": 0.1283094769,
+      "expiry": "2027-02-19",
+      "psi": 0.0613424357,
+      "rho": -0.5472535809,
+      "theta": 0.002390564545
+     },
+     {
+      "T": 0.1643835616,
+      "atm_vol": 0.1314258933,
+      "expiry": "2027-02-26",
+      "psi": 0.06756205335,
+      "rho": -0.5564704669,
+      "theta": 0.0028393587
+     },
+     {
+      "T": 0.1835616438,
+      "atm_vol": 0.1327258688,
+      "expiry": "2027-03-05",
+      "psi": 0.07170243221,
+      "rho": -0.5615039368,
+      "theta": 0.003233650597
+     },
+     {
+      "T": 0.2219178082,
+      "atm_vol": 0.1376218409,
+      "expiry": "2027-03-19",
+      "psi": 0.07940182598,
+      "rho": -0.5885909965,
+      "theta": 0.004203072491
+     },
+     {
+      "T": 0.2547945205,
+      "atm_vol": 0.1390375416,
+      "expiry": "2027-03-31",
+      "psi": 0.08718099586,
+      "rho": -0.5767184908,
+      "theta": 0.004925544467
+     },
+     {
+      "T": 0.298630137,
+      "atm_vol": 0.1435910286,
+      "expiry": "2027-04-16",
+      "psi": 0.09746414992,
+      "rho": -0.5941601197,
+      "theta": 0.006157270685
+     },
+     {
+      "T": 0.4677511416,
+      "atm_vol": 0.1554530095,
+      "expiry": "2027-06-17",
+      "psi": 0.1175987231,
+      "rho": -0.6495982278,
+      "theta": 0.01130350483
+     },
+     {
+      "T": 0.504109589,
+      "atm_vol": 0.1568562058,
+      "expiry": "2027-06-30",
+      "psi": 0.1187938436,
+      "rho": -0.6531234303,
+      "theta": 0.01240304643
+     },
+     {
+      "T": 0.5472031963,
+      "atm_vol": 0.1584899843,
+      "expiry": "2027-07-16",
+      "psi": 0.1276991313,
+      "rho": -0.6544219988,
+      "theta": 0.0137452382
+     },
+     {
+      "T": 0.9691210046,
+      "atm_vol": 0.1713056328,
+      "expiry": "2027-12-17",
+      "psi": 0.1724399714,
+      "rho": -0.6725341593,
+      "theta": 0.02843945656
+     },
+     {
+      "T": 1.008219178,
+      "atm_vol": 0.1718581166,
+      "expiry": "2027-12-31",
+      "psi": 0.1745745958,
+      "rho": -0.6733112709,
+      "theta": 0.0297779674
+     },
+     {
+      "T": 1.065011416,
+      "atm_vol": 0.1721810736,
+      "expiry": "2028-01-21",
+      "psi": 0.1790975036,
+      "rho": -0.6732613636,
+      "theta": 0.03157367148
+     }
+    ]
+   }
+  },
+  "svi": {
+   "analytic_g_min_k_-3_to_2": 1.335646482e-09,
+   "analytic_g_min_on_fit_rows_k_-3_to_2": 3.790790303e-07,
+   "arbitrage_free_certified": false,
+   "butterfly_certificate": {
+    "certificate": "svi.butterfly_certificate: Durrleman g on CERT_GRID (k in [-3, 2] at 1e-4 spacing; tails uniform in 1/k out to k = 2,000 and -3,000), every local minimum refined by golden-section search, and the |k| -> inf limit 1/4 - (b(1 +- rho))^2/16",
+    "certified": true,
+    "expiries_with_g_negative": [],
+    "expiry_at_g_min": "2027-03-31",
+    "g_limit_abs_k_to_inf_min": 0.2483448975,
+    "g_min": 1.335646482e-09,
+    "g_min_k_-3_to_2": 1.335646482e-09,
+    "k_at_g_min": 0.3307130816,
+    "slices_with_g_negative": 0,
+    "slices_with_g_negative_on_k_-3_to_2": 0,
+    "tolerance_g": 0.0
+   },
+   "butterfly_free_certified": true,
+   "calendar_ordering": {
+    "certificate": "svi.ordering_certificate: w_{i+1} - w_i >= -1e-10 on CERT_GRID (k in [-3, 2] at 1e-4 spacing; tails uniform in 1/k out to k = 2,000 and -3,000) with every local minimum refined; wing slopes b(1 +- rho) non-decreasing to 1e-10; on a wing whose slopes tie, the asymptotic intercept ordered to 1e-10",
+    "check_grid": "essvi.CHECK_GRID (4,001 points on k in [-3, 2] plus |k| = 10, 30)",
+    "k_at_min_dw": 0.4446296111,
+    "min_dw": -0.0004706060407,
+    "min_dw_on_check_grid": -2.667047019,
+    "min_tied_wing_intercept_increment": null,
+    "min_wing_slope_increment": -0.08982176239,
+    "ordered": false,
+    "pair_at_min_dw": [
+     "2027-06-30",
+     "2027-07-16"
+    ],
+    "pairs_unordered": [
+     [
+      "2027-01-11",
+      "2027-01-12"
+     ],
+     [
+      "2027-01-27",
+      "2027-01-28"
+     ],
+     [
+      "2027-03-31",
+      "2027-04-16"
+     ],
+     [
+      "2027-06-17",
+      "2027-06-30"
+     ],
+     [
+      "2027-06-30",
+      "2027-07-16"
+     ],
+     [
+      "2027-07-16",
+      "2027-12-17"
+     ],
+     [
+      "2027-12-17",
+      "2027-12-31"
+     ],
+     [
+      "2027-12-31",
+      "2028-01-21"
+     ]
+    ],
+    "tied_wings": 0,
+    "tolerance_total_variance": 1e-10
+   },
+   "dense_grid": {
+    "butterfly_min_per_DF": 6.415185838e-09,
+    "butterfly_points": 3582,
+    "butterfly_violating_expiries": [],
+    "butterfly_violations": 0,
+    "calendar_min_dw": -0.0003982696941,
+    "calendar_points": 3417,
+    "calendar_violating_pairs": [
+     "2027-06-30->2027-07-16",
+     "2027-12-31->2028-01-21"
+    ],
+    "calendar_violations": 11,
+    "call_spread_slope_violations": 0,
+    "grid_points_per_expiry": 201,
+    "nonfinite_iv_points": 0,
+    "tolerances": {
+     "butterfly_per_DF": 1e-09,
+     "calendar_total_variance": 1e-10
+    }
+   },
+   "description": "raw SVI per expiry; Durrleman g(k) >= 0 rows on 481 points of k in [-3, 2] plus cutting planes until svi.butterfly_certificate passes, and Lee wing bounds; no calendar constraint between slices; inverse half-spread weights",
+   "fit": {
+    "max_constraint_violation": 0.0,
+    "mean_objective": 4.256258322,
+    "n_slices": 18,
+    "slices_certified": 18,
+    "slices_converged": 18,
+    "slices_returned_start": 0
+   },
+   "max_wing_slope_b_1_plus_abs_rho": 0.1627318058,
+   "metrics": {
+    "all": {
+     "inside_spread_pct": 34.59477562,
+     "mean_error_vp": -0.06841120921,
+     "median_abs_hs": 1.586976833,
+     "median_abs_vp": 0.08391644641,
+     "n": 2986,
+     "rmse_hs": 8.460343668,
+     "rmse_outside_spread_vp": 0.6465494416,
+     "rmse_vp": 0.6658666248,
+     "within_2hs_pct": 59.07568654
+    },
+    "excluding_arbitrage_flagged": {
+     "inside_spread_pct": 35.15358362,
+     "mean_error_vp": -0.02068486466,
+     "median_abs_hs": 1.548122829,
+     "median_abs_vp": 0.08262405054,
+     "n": 2930,
+     "rmse_hs": 2.337905197,
+     "rmse_outside_spread_vp": 0.1311661507,
+     "rmse_vp": 0.1824190154,
+     "within_2hs_pct": 60.03412969
+    },
+    "in_sample": {
+     "inside_spread_pct": 35.09843856,
+     "mean_error_vp": -0.02378036007,
+     "median_abs_hs": 1.565156992,
+     "median_abs_vp": 0.08285003504,
+     "n": 1473,
+     "rmse_hs": 2.377717803,
+     "rmse_outside_spread_vp": 0.1398399737,
+     "rmse_vp": 0.1911236771,
+     "within_2hs_pct": 60.0814664
+    },
+    "out_of_sample": {
+     "inside_spread_pct": 34.10442829,
+     "mean_error_vp": -0.1118621284,
+     "median_abs_hs": 1.594633081,
+     "median_abs_vp": 0.08491074471,
+     "n": 1513,
+     "rmse_hs": 11.65154165,
+     "rmse_outside_spread_vp": 0.8977541702,
+     "rmse_vp": 0.9162272359,
+     "within_2hs_pct": 58.09649703
+    }
+   },
+   "params": {
+    "model": "SVI",
+    "slices": [
+     {
+      "T": 0.030136986301369864,
+      "a": -0.005527751073961723,
+      "b": 0.03659512629425696,
+      "certified": true,
+      "expiry": "2027-01-08",
+      "g_min": 9.352103314e-09,
+      "m": -0.0006288949072642443,
+      "rho": -0.1909738542532371,
+      "sigma": 0.16184976607470966,
+      "success": true
+     },
+     {
+      "T": 0.038356164383561646,
+      "a": -0.005919164778845163,
+      "b": 0.03860030316566361,
+      "certified": true,
+      "expiry": "2027-01-11",
+      "g_min": 6.68893177e-09,
+      "m": -0.0010508702153642817,
+      "rho": -0.20713402830998254,
+      "sigma": 0.16533965911677848,
+      "success": true
+     },
+     {
+      "T": 0.0410958904109589,
+      "a": -0.006354420808491204,
+      "b": 0.04026177381196807,
+      "certified": true,
+      "expiry": "2027-01-12",
+      "g_min": 9.949290981e-09,
+      "m": -0.0035747194301547474,
+      "rho": -0.23244813913672016,
+      "sigma": 0.17130166866648633,
+      "success": true
+     },
+     {
+      "T": 0.07945205479452055,
+      "a": -0.00838070429608721,
+      "b": 0.05104318375468584,
+      "certified": true,
+      "expiry": "2027-01-26",
+      "g_min": 8.473016767e-09,
+      "m": 0.013343651733337855,
+      "rho": -0.21661223487272924,
+      "sigma": 0.18253360038410832,
+      "success": true
+     },
+     {
+      "T": 0.0821917808219178,
+      "a": -0.008995442801344428,
+      "b": 0.053126176019412205,
+      "certified": true,
+      "expiry": "2027-01-27",
+      "g_min": 9.936875545e-09,
+      "m": 0.013089157080871465,
+      "rho": -0.2236582564546321,
+      "sigma": 0.18859140291528875,
+      "success": true
+     },
+     {
+      "T": 0.08493150684931507,
+      "a": -0.00850138442574051,
+      "b": 0.05298123421919144,
+      "certified": true,
+      "expiry": "2027-01-28",
+      "g_min": 9.633210264e-09,
+      "m": 0.01918348803202227,
+      "rho": -0.20705659993055442,
+      "sigma": 0.17984279081062252,
+      "success": true
+     },
+     {
+      "T": 0.14520547945205478,
+      "a": -0.009373767734191284,
+      "b": 0.06364198689527976,
+      "certified": true,
+      "expiry": "2027-02-19",
+      "g_min": 9.327788354e-09,
+      "m": 0.04930170410495041,
+      "rho": -0.13987485091117652,
+      "sigma": 0.17354240599087603,
+      "success": true
+     },
+     {
+      "T": 0.1643835616438356,
+      "a": -0.009856218954139432,
+      "b": 0.06872701715352561,
+      "certified": true,
+      "expiry": "2027-02-26",
+      "g_min": 9.845194736e-09,
+      "m": 0.05449473052580256,
+      "rho": -0.1217127838636124,
+      "sigma": 0.17149541807756727,
+      "success": true
+     },
+     {
+      "T": 0.18356164383561643,
+      "a": -0.010259693758761259,
+      "b": 0.07211840041970365,
+      "certified": true,
+      "expiry": "2027-03-05",
+      "g_min": 9.743709208e-09,
+      "m": 0.060703399342570796,
+      "rho": -0.11461661529837874,
+      "sigma": 0.1727544764406205,
+      "success": true
+     },
+     {
+      "T": 0.2219178082191781,
+      "a": -0.011323015006596744,
+      "b": 0.07915460834737656,
+      "certified": true,
+      "expiry": "2027-03-19",
+      "g_min": 9.986046379e-09,
+      "m": 0.07096479921640964,
+      "rho": -0.10372347582651781,
+      "sigma": 0.1779007172361471,
+      "success": true
+     },
+     {
+      "T": 0.2547945205479452,
+      "a": -0.01077233603589391,
+      "b": 0.08264187925523085,
+      "certified": true,
+      "expiry": "2027-03-31",
+      "g_min": 1.335646482e-09,
+      "m": 0.07590003646160545,
+      "rho": -0.09846427339476799,
+      "sigma": 0.16763883588836878,
+      "success": true
+     },
+     {
+      "T": 0.29863013698630136,
+      "a": -0.014594600764830433,
+      "b": 0.09291727423870613,
+      "certified": true,
+      "expiry": "2027-04-16",
+      "g_min": 9.954084612e-09,
+      "m": 0.08143537182528787,
+      "rho": -0.12727769728098481,
+      "sigma": 0.1980038323852674,
+      "success": true
+     },
+     {
+      "T": 0.4677511415525114,
+      "a": -0.018267844318186146,
+      "b": 0.11276953466187886,
+      "certified": true,
+      "expiry": "2027-06-17",
+      "g_min": 7.590480466e-09,
+      "m": 0.11929162628607032,
+      "rho": -0.1071290554162252,
+      "sigma": 0.21902276941115334,
+      "success": true
+     },
+     {
+      "T": 0.5041095890410959,
+      "a": -0.01345070680056525,
+      "b": 0.10959095077553871,
+      "certified": true,
+      "expiry": "2027-06-30",
+      "g_min": 9.71120391e-09,
+      "m": 0.12970552515872666,
+      "rho": -0.08095900988985494,
+      "sigma": 0.18458217548219863,
+      "success": true
+     },
+     {
+      "T": 0.547203196347032,
+      "a": -0.01623154202801752,
+      "b": 0.11612585298952499,
+      "certified": true,
+      "expiry": "2027-07-16",
+      "g_min": 6.723933195e-09,
+      "m": 0.13607840815715463,
+      "rho": -0.09615975638776209,
+      "sigma": 0.2041828034653902,
+      "success": true
+     },
+     {
+      "T": 0.9691210045662101,
+      "a": -0.0030351467402138415,
+      "b": 0.11088709761671142,
+      "certified": true,
+      "expiry": "2027-12-17",
+      "g_min": 0.1599303169,
+      "m": 0.14228540510116067,
+      "rho": -0.38736849189972905,
+      "sigma": 0.17905746399853978,
+      "success": true
+     },
+     {
+      "T": 1.0082191780821919,
+      "a": -0.007960549524808807,
+      "b": 0.15790666981157714,
+      "certified": true,
+      "expiry": "2027-12-31",
+      "g_min": 6.020045074e-09,
+      "m": 0.18736677901123505,
+      "rho": 0.030556884975399545,
+      "sigma": 0.1578042132913309,
+      "success": true
+     },
+     {
+      "T": 1.0650114155251142,
+      "a": 0.00012391177701623693,
+      "b": 0.11418963383006689,
+      "certified": true,
+      "expiry": "2028-01-21",
+      "g_min": 0.1753273466,
+      "m": 0.1502347503610628,
+      "rho": -0.3615003313188263,
+      "sigma": 0.16237069417837097,
+      "success": true
+     }
+    ]
+   },
+   "slices_with_g_negative_on_k_-3_to_2": 0
+  },
+  "svi_cal": {
+   "analytic_g_min_k_-3_to_2": 8.473704426e-09,
+   "analytic_g_min_on_fit_rows_k_-3_to_2": 3.790993755e-07,
+   "arbitrage_free_certified": true,
+   "butterfly_certificate": {
+    "certificate": "svi.butterfly_certificate: Durrleman g on CERT_GRID (k in [-3, 2] at 1e-4 spacing; tails uniform in 1/k out to k = 2,000 and -3,000), every local minimum refined by golden-section search, and the |k| -> inf limit 1/4 - (b(1 +- rho))^2/16",
+    "certified": true,
+    "expiries_with_g_negative": [],
+    "expiry_at_g_min": "2027-01-26",
+    "g_limit_abs_k_to_inf_min": 0.2484893325,
+    "g_min": 8.473704426e-09,
+    "g_min_k_-3_to_2": 8.473704426e-09,
+    "k_at_g_min": 0.239958336,
+    "slices_with_g_negative": 0,
+    "slices_with_g_negative_on_k_-3_to_2": 0,
+    "tolerance_g": 0.0
+   },
+   "butterfly_free_certified": true,
+   "calendar_ordering": {
+    "certificate": "svi.ordering_certificate: w_{i+1} - w_i >= -1e-10 on CERT_GRID (k in [-3, 2] at 1e-4 spacing; tails uniform in 1/k out to k = 2,000 and -3,000) with every local minimum refined; wing slopes b(1 +- rho) non-decreasing to 1e-10; on a wing whose slopes tie, the asymptotic intercept ordered to 1e-10",
+    "check_grid": "essvi.CHECK_GRID (4,001 points on k in [-3, 2] plus |k| = 10, 30)",
+    "k_at_min_dw": 0.735739868,
+    "min_dw": -4.960677008e-11,
+    "min_dw_on_check_grid": -1.442426907e-12,
+    "min_tied_wing_intercept_increment": 3.836000355e-05,
+    "min_wing_slope_increment": -3.22755711e-13,
+    "ordered": true,
+    "pair_at_min_dw": [
+     "2027-12-31",
+     "2028-01-21"
+    ],
+    "pairs_unordered": [],
+    "tied_wings": 7,
+    "tolerance_total_variance": 1e-10
+   },
+   "dense_grid": {
+    "butterfly_min_per_DF": 6.292304208e-09,
+    "butterfly_points": 3582,
+    "butterfly_violating_expiries": [],
+    "butterfly_violations": 0,
+    "calendar_min_dw": 1.500949245e-05,
+    "calendar_points": 3417,
+    "calendar_violating_pairs": [],
+    "calendar_violations": 0,
+    "call_spread_slope_violations": 0,
+    "grid_points_per_expiry": 201,
+    "nonfinite_iv_points": 0,
+    "tolerances": {
+     "butterfly_per_DF": 1e-09,
+     "calendar_total_variance": 1e-10
+    }
+   },
+   "description": "raw SVI per expiry with Durrleman g(k) >= 0 rows on 481 points of k in [-3, 2] and Lee wing bounds, and calendar ordering w_(i-1) <= w_i <= w_(i+1); a slice is accepted only when svi.butterfly_certificate and svi.ordering_certificate pass (cutting planes until they do); block coordinate descent from the eSSVI fit; inverse half-spread weights",
+   "fit": {
+    "arbitrage_free_certified": true,
+    "butterfly": {
+     "certificate": "svi.butterfly_certificate: Durrleman g on CERT_GRID (k in [-3, 2] at 1e-4 spacing; tails uniform in 1/k out to k = 2,000 and -3,000), every local minimum refined by golden-section search, and the |k| -> inf limit 1/4 - (b(1 +- rho))^2/16",
+     "certified": true,
+     "expiries_with_g_negative": [],
+     "expiry_at_g_min": "2027-01-26",
+     "g_limit_abs_k_to_inf_min": 0.2484893325,
+     "g_min": 8.473704426e-09,
+     "g_min_k_-3_to_2": 8.473704426e-09,
+     "k_at_g_min": 0.239958336,
+     "slices_with_g_negative": 0,
+     "slices_with_g_negative_on_k_-3_to_2": 0,
+     "tolerance_g": 0.0
+    },
+    "cutting_plane_rounds": 81,
+    "max_constraint_violation": 3.22755711e-13,
+    "objective": 87.61956438,
+    "objective_start_essvi": 901.7767439,
+    "ordering": {
+     "certificate": "svi.ordering_certificate: w_{i+1} - w_i >= -1e-10 on CERT_GRID (k in [-3, 2] at 1e-4 spacing; tails uniform in 1/k out to k = 2,000 and -3,000) with every local minimum refined; wing slopes b(1 +- rho) non-decreasing to 1e-10; on a wing whose slopes tie, the asymptotic intercept ordered to 1e-10",
+     "check_grid": "essvi.CHECK_GRID (4,001 points on k in [-3, 2] plus |k| = 10, 30)",
+     "k_at_min_dw": 0.735739868,
+     "min_dw": -4.960677008e-11,
+     "min_dw_on_check_grid": -1.442426907e-12,
+     "min_tied_wing_intercept_increment": 3.836000355e-05,
+     "min_wing_slope_increment": -3.22755711e-13,
+     "ordered": true,
+     "pair_at_min_dw": [
+      "2027-12-31",
+      "2028-01-21"
+     ],
+     "pairs_unordered": [],
+     "tied_wings": 7,
+     "tolerance_total_variance": 1e-10
+    },
+    "slice_fits": 108,
+    "slices_kept_at_essvi_start": 0,
+    "summed_objective_by_sweep": [
+     901.7767439,
+     398.5629264,
+     87.62532838,
+     87.61956438
+    ],
+    "sweeps": 3,
+    "updates_without_a_certified_fit": 0
+   },
+   "max_wing_slope_b_1_plus_abs_rho": 0.1554692242,
+   "metrics": {
+    "all": {
+     "inside_spread_pct": 34.79571333,
+     "mean_error_vp": -0.07307121946,
+     "median_abs_hs": 1.608713737,
+     "median_abs_vp": 0.08412467461,
+     "n": 2986,
+     "rmse_hs": 8.52026959,
+     "rmse_outside_spread_vp": 0.6501877716,
+     "rmse_vp": 0.6695803763,
+     "within_2hs_pct": 57.83657066
+    },
+    "excluding_arbitrage_flagged": {
+     "inside_spread_pct": 35.32423208,
+     "mean_error_vp": -0.0249403476,
+     "median_abs_hs": 1.569485297,
+     "median_abs_vp": 0.08301069061,
+     "n": 2930,
+     "rmse_hs": 2.490435902,
+     "rmse_outside_spread_vp": 0.141776519,
+     "rmse_vp": 0.190649212,
+     "within_2hs_pct": 58.73720137
+    },
+    "in_sample": {
+     "inside_spread_pct": 34.82688391,
+     "mean_error_vp": -0.02780471673,
+     "median_abs_hs": 1.587260246,
+     "median_abs_vp": 0.08293102946,
+     "n": 1473,
+     "rmse_hs": 2.541985748,
+     "rmse_outside_spread_vp": 0.1513510002,
+     "rmse_vp": 0.2001791355,
+     "within_2hs_pct": 58.31636117
+    },
+    "out_of_sample": {
+     "inside_spread_pct": 34.76536682,
+     "mean_error_vp": -0.1171409871,
+     "median_abs_hs": 1.61118467,
+     "median_abs_vp": 0.08535284119,
+     "n": 1513,
+     "rmse_hs": 11.70384101,
+     "rmse_outside_spread_vp": 0.901116221,
+     "rmse_vp": 0.9196795746,
+     "within_2hs_pct": 57.36946464
+    }
+   },
+   "params": {
+    "model": "SVI-cal",
+    "slices": [
+     {
+      "T": 0.030136986301369864,
+      "a": -0.005677441411750969,
+      "b": 0.03687114118508913,
+      "certified": true,
+      "expiry": "2027-01-08",
+      "g_min": 9.977614658e-09,
+      "m": -0.002981749027364462,
+      "rho": -0.20432228874277625,
+      "sigma": 0.16517406813138963,
+      "success": true
+     },
+     {
+      "T": 0.038356164383561646,
+      "a": -0.006051414486071059,
+      "b": 0.03878925754269144,
+      "certified": true,
+      "expiry": "2027-01-11",
+      "g_min": 9.689780367e-09,
+      "m": -0.0035386023249360686,
+      "rho": -0.22156499314938927,
+      "sigma": 0.16848579947768277,
+      "success": false
+     },
+     {
+      "T": 0.0410958904109589,
+      "a": -0.0063544203374257665,
+      "b": 0.04026177296525171,
+      "certified": true,
+      "expiry": "2027-01-12",
+      "g_min": 9.948910557e-09,
+      "m": -0.0035747130810221423,
+      "rho": -0.2324481083056974,
+      "sigma": 0.1713016590765803,
+      "success": false
+     },
+     {
+      "T": 0.07945205479452055,
+      "a": -0.008380705172622455,
+      "b": 0.05104318514084371,
+      "certified": true,
+      "expiry": "2027-01-26",
+      "g_min": 8.473704426e-09,
+      "m": 0.013343644616191181,
+      "rho": -0.21661227009243275,
+      "sigma": 0.18253361432718884,
+      "success": true
+     },
+     {
+      "T": 0.0821917808219178,
+      "a": -0.008681738508040764,
+      "b": 0.05256834833463846,
+      "certified": true,
+      "expiry": "2027-01-27",
+      "g_min": 9.459574776e-09,
+      "m": 0.015610660008662836,
+      "rho": -0.21216503440016457,
+      "sigma": 0.18404926442682779,
+      "success": true
+     },
+     {
+      "T": 0.08493150684931507,
+      "a": -0.008501384683855166,
+      "b": 0.05298123552375975,
+      "certified": true,
+      "expiry": "2027-01-28",
+      "g_min": 9.63285076e-09,
+      "m": 0.019183488825136243,
+      "rho": -0.20705658430845225,
+      "sigma": 0.17984279118605112,
+      "success": true
+     },
+     {
+      "T": 0.14520547945205478,
+      "a": -0.00783730468088434,
+      "b": 0.058183360549016704,
+      "certified": true,
+      "expiry": "2027-02-19",
+      "g_min": 0.01783765771,
+      "m": 0.03797415355508102,
+      "rho": -0.2269911140493088,
+      "sigma": 0.16558576268435804,
+      "success": true
+     },
+     {
+      "T": 0.1643835616438356,
+      "a": -0.007391491328622445,
+      "b": 0.06008233709377,
+      "certified": true,
+      "expiry": "2027-02-26",
+      "g_min": 0.03161955484,
+      "m": 0.03768118869349491,
+      "rho": -0.2514230155749132,
+      "sigma": 0.15851553150211625,
+      "success": true
+     },
+     {
+      "T": 0.18356164383561643,
+      "a": -0.007221371411991638,
+      "b": 0.061529753597969014,
+      "certified": true,
+      "expiry": "2027-03-05",
+      "g_min": 0.04073367222,
+      "m": 0.04061073260285875,
+      "rho": -0.2690324259587218,
+      "sigma": 0.15732884214145385,
+      "success": true
+     },
+     {
+      "T": 0.2219178082191781,
+      "a": -0.0068521348143586475,
+      "b": 0.06438337788528722,
+      "certified": true,
+      "expiry": "2027-03-19",
+      "g_min": 0.06053897869,
+      "m": 0.044704436226778346,
+      "rho": -0.3014306456706536,
+      "sigma": 0.15524698936550022,
+      "success": true
+     },
+     {
+      "T": 0.2547945205479452,
+      "a": -0.006318316335923063,
+      "b": 0.06634800919706049,
+      "certified": true,
+      "expiry": "2027-03-31",
+      "g_min": 0.07049525264,
+      "m": 0.0481379619750718,
+      "rho": -0.32211598715368894,
+      "sigma": 0.14815090865586855,
+      "success": true
+     },
+     {
+      "T": 0.29863013698630136,
+      "a": -0.007777559732040714,
+      "b": 0.07337479042453982,
+      "certified": true,
+      "expiry": "2027-04-16",
+      "g_min": 0.07628128054,
+      "m": 0.048361219111027684,
+      "rho": -0.3600186306987488,
+      "sigma": 0.16686780221297517,
+      "success": true
+     },
+     {
+      "T": 0.4677511415525114,
+      "a": -0.00460494352041513,
+      "b": 0.0794591461274998,
+      "certified": true,
+      "expiry": "2027-06-17",
+      "g_min": 0.1371565803,
+      "m": 0.07523035510103486,
+      "rho": -0.40902336435642217,
+      "sigma": 0.15123321764989223,
+      "success": true
+     },
+     {
+      "T": 0.5041095890410959,
+      "a": -0.0040091061830323065,
+      "b": 0.0796329327573469,
+      "certified": true,
+      "expiry": "2027-06-30",
+      "g_min": 0.1389974117,
+      "m": 0.08594042657093284,
+      "rho": -0.405948387538273,
+      "sigma": 0.14791420772585084,
+      "success": false
+     },
+     {
+      "T": 0.547203196347032,
+      "a": -0.005809132672530441,
+      "b": 0.08583413168327816,
+      "certified": true,
+      "expiry": "2027-07-16",
+      "g_min": 0.1254350402,
+      "m": 0.09032160176993584,
+      "rho": -0.41147680591933733,
+      "sigma": 0.1678788011381847,
+      "success": true
+     },
+     {
+      "T": 0.9691210045662101,
+      "a": 0.0012228926552835901,
+      "b": 0.10063817343458682,
+      "certified": true,
+      "expiry": "2027-12-17",
+      "g_min": 0.2165310706,
+      "m": 0.12853190750910304,
+      "rho": -0.4980495410897213,
+      "sigma": 0.16144224961653744,
+      "success": true
+     },
+     {
+      "T": 1.0082191780821919,
+      "a": 0.00046518919335108115,
+      "b": 0.1115562704893923,
+      "certified": true,
+      "expiry": "2027-12-31",
+      "g_min": 0.1748709339,
+      "m": 0.14583854375037913,
+      "rho": -0.3514342975996421,
+      "sigma": 0.15348079679254645,
+      "success": true
+     },
+     {
+      "T": 1.0650114155251142,
+      "a": 0.00012391176507948353,
+      "b": 0.11418963379286523,
+      "certified": true,
+      "expiry": "2028-01-21",
+      "g_min": 0.1753273464,
+      "m": 0.15023475035844244,
+      "rho": -0.3615003313175189,
+      "sigma": 0.1623706941484899,
+      "success": false
+     }
+    ]
+   },
+   "slices_with_g_negative_on_k_-3_to_2": 0
+  }
+ },
+ "term_structure": [
+  {
+   "T_days": 11.0,
+   "atm_skew_essvi": -1.381244422,
+   "atm_vol_essvi": 10.88445451,
+   "atm_vol_mid_quotes": 11.33617326,
+   "atm_vol_svi_cal": 11.3939392,
+   "carry_method": "parity_regression",
+   "discount": 0.9987572096,
+   "expiry": "2027-01-08",
+   "forward": 7422.657601,
+   "median_half_spread_vp": 0.1138590958,
+   "n_quotes": 254,
+   "q": 0.02477571883,
+   "r": 0.04126369211
+  },
+  {
+   "T_days": 14.0,
+   "atm_skew_essvi": -1.21631815,
+   "atm_vol_essvi": 10.42405158,
+   "atm_vol_mid_quotes": 10.85423379,
+   "atm_vol_svi_cal": 10.89215503,
+   "carry_method": "parity_regression",
+   "discount": 0.9984510042,
+   "expiry": "2027-01-11",
+   "forward": 7423.320094,
+   "median_half_spread_vp": 0.09917023582,
+   "n_quotes": 166,
+   "q": 0.02513416591,
+   "r": 0.04041584446
+  },
+  {
+   "T_days": 15.0,
+   "atm_skew_essvi": -1.216745922,
+   "atm_vol_essvi": 10.6924785,
+   "atm_vol_mid_quotes": 11.09273755,
+   "atm_vol_svi_cal": 11.14585706,
+   "carry_method": "parity_regression",
+   "discount": 0.9984923487,
+   "expiry": "2027-01-12",
+   "forward": 7424.1981,
+   "median_half_spread_vp": 0.09341272497,
+   "n_quotes": 162,
+   "q": 0.01957306469,
+   "r": 0.0367138643
+  },
+  {
+   "T_days": 29.0,
+   "atm_skew_essvi": -1.120856809,
+   "atm_vol_essvi": 11.41226305,
+   "atm_vol_mid_quotes": 11.73039738,
+   "atm_vol_svi_cal": 11.81331729,
+   "carry_method": "parity_regression",
+   "discount": 0.9963731747,
+   "expiry": "2027-01-26",
+   "forward": 7435.565868,
+   "median_half_spread_vp": 0.06466580389,
+   "n_quotes": 80,
+   "q": 0.01760803987,
+   "r": 0.04573095267
+  },
+  {
+   "T_days": 30.0,
+   "atm_skew_essvi": -1.089125649,
+   "atm_vol_essvi": 11.77583535,
+   "atm_vol_mid_quotes": 12.01648383,
+   "atm_vol_svi_cal": 12.09449491,
+   "carry_method": "parity_regression",
+   "discount": 0.9963053173,
+   "expiry": "2027-01-27",
+   "forward": 7436.496977,
+   "median_half_spread_vp": 0.06130160256,
+   "n_quotes": 68,
+   "q": 0.0163262776,
+   "r": 0.04503521915
+  },
+  {
+   "T_days": 31.0,
+   "atm_skew_essvi": -1.01281878,
+   "atm_vol_essvi": 12.02648313,
+   "atm_vol_mid_quotes": 12.28868068,
+   "atm_vol_svi_cal": 12.33096838,
+   "carry_method": "parity_regression",
+   "discount": 0.9958987307,
+   "expiry": "2027-01-28",
+   "forward": 7437.387169,
+   "median_half_spread_vp": 0.06408171409,
+   "n_quotes": 45,
+   "q": 0.01919623186,
+   "r": 0.04838843385
+  },
+  {
+   "T_days": 53.0,
+   "atm_skew_essvi": -0.9009027096,
+   "atm_vol_essvi": 12.83094769,
+   "atm_vol_mid_quotes": 13.14325209,
+   "atm_vol_svi_cal": 13.24844258,
+   "carry_method": "parity_regression",
+   "discount": 0.9935992808,
+   "expiry": "2027-02-19",
+   "forward": 7455.069573,
+   "median_half_spread_vp": 0.04372163257,
+   "n_quotes": 154,
+   "q": 0.01079348749,
+   "r": 0.044222103
+  },
+  {
+   "T_days": 60.0,
+   "atm_skew_essvi": -0.8701129681,
+   "atm_vol_essvi": 13.14258933,
+   "atm_vol_mid_quotes": 13.3896514,
+   "atm_vol_svi_cal": 13.43497093,
+   "carry_method": "parity_regression",
+   "discount": 0.992233451,
+   "expiry": "2027-02-26",
+   "forward": 7460.680152,
+   "median_half_spread_vp": 0.0434749681,
+   "n_quotes": 382,
+   "q": 0.01332581468,
+   "r": 0.0474309328
+  },
+  {
+   "T_days": 67.0,
+   "atm_skew_essvi": -0.8262646686,
+   "atm_vol_essvi": 13.27258688,
+   "atm_vol_mid_quotes": 13.60886967,
+   "atm_vol_svi_cal": 13.70658675,
+   "carry_method": "parity_regression",
+   "discount": 0.9917711549,
+   "expiry": "2027-03-05",
+   "forward": 7465.497486,
+   "median_half_spread_vp": 0.04184407762,
+   "n_quotes": 108,
+   "q": 0.01095588476,
+   "r": 0.04501424584
+  },
+  {
+   "T_days": 81.0,
+   "atm_skew_essvi": -0.7651288738,
+   "atm_vol_essvi": 13.76218409,
+   "atm_vol_mid_quotes": 14.03131572,
+   "atm_vol_svi_cal": 14.10795154,
+   "carry_method": "parity_regression",
+   "discount": 0.989538866,
+   "expiry": "2027-03-19",
+   "forward": 7474.811301,
+   "median_half_spread_vp": 0.03130861873,
+   "n_quotes": 132,
+   "q": 0.0135979345,
+   "r": 0.04738797846
+  },
+  {
+   "T_days": 93.0,
+   "atm_skew_essvi": -0.7096325729,
+   "atm_vol_essvi": 13.90375416,
+   "atm_vol_mid_quotes": 14.06323262,
+   "atm_vol_svi_cal": 14.07254175,
+   "carry_method": "parity_regression",
+   "discount": 0.9875176404,
+   "expiry": "2027-03-31",
+   "forward": 7483.305196,
+   "median_half_spread_vp": 0.04032397923,
+   "n_quotes": 438,
+   "q": 0.01541091118,
+   "r": 0.04929822939
+  },
+  {
+   "T_days": 109.0,
+   "atm_skew_essvi": -0.6752389129,
+   "atm_vol_essvi": 14.35910286,
+   "atm_vol_mid_quotes": 14.49175194,
+   "atm_vol_svi_cal": 14.46415666,
+   "carry_method": "parity_regression",
+   "discount": 0.9856508175,
+   "expiry": "2027-04-16",
+   "forward": 7499.621922,
+   "median_half_spread_vp": 0.04018013169,
+   "n_quotes": 51,
+   "q": 0.01219160676,
+   "r": 0.04839808757
+  },
+  {
+   "T_days": 170.7291667,
+   "atm_skew_essvi": -0.5252952234,
+   "atm_vol_essvi": 15.54530095,
+   "atm_vol_mid_quotes": 15.60896836,
+   "atm_vol_svi_cal": 15.51649679,
+   "carry_method": "parity_regression",
+   "discount": 0.9771296686,
+   "expiry": "2027-06-17",
+   "forward": 7552.184851,
+   "median_half_spread_vp": 0.04519346126,
+   "n_quotes": 123,
+   "q": 0.0114147694,
+   "r": 0.04946201623
+  },
+  {
+   "T_days": 184.0,
+   "atm_skew_essvi": -0.4906056424,
+   "atm_vol_essvi": 15.68562058,
+   "atm_vol_mid_quotes": 15.73741805,
+   "atm_vol_svi_cal": 15.67847585,
+   "carry_method": "parity_regression",
+   "discount": 0.9756117491,
+   "expiry": "2027-06-30",
+   "forward": 7561.392862,
+   "median_half_spread_vp": 0.03903074966,
+   "n_quotes": 364,
+   "q": 0.01125830206,
+   "r": 0.04897857587
+  },
+  {
+   "T_days": 199.7291667,
+   "atm_skew_essvi": -0.4817984398,
+   "atm_vol_essvi": 15.84899843,
+   "atm_vol_mid_quotes": 15.95294275,
+   "atm_vol_svi_cal": 15.84817445,
+   "carry_method": "parity_regression",
+   "discount": 0.9731853198,
+   "expiry": "2027-07-16",
+   "forward": 7578.76219,
+   "median_half_spread_vp": 0.04781889638,
+   "n_quotes": 132,
+   "q": 0.01072933845,
+   "r": 0.04967213788
+  },
+  {
+   "T_days": 353.7291667,
+   "atm_skew_essvi": -0.3492791363,
+   "atm_vol_essvi": 17.13056328,
+   "atm_vol_mid_quotes": 17.16123532,
+   "atm_vol_svi_cal": 17.12857872,
+   "carry_method": "parity_regression",
+   "discount": 0.9514556296,
+   "expiry": "2027-12-17",
+   "forward": 7717.526344,
+   "median_half_spread_vp": 0.03884653216,
+   "n_quotes": 131,
+   "q": 0.01063705861,
+   "r": 0.05134779368
+  },
+  {
+   "T_days": 368.0,
+   "atm_skew_essvi": -0.3391891345,
+   "atm_vol_essvi": 17.18581166,
+   "atm_vol_mid_quotes": 17.21296197,
+   "atm_vol_svi_cal": 17.19257413,
+   "carry_method": "parity_regression",
+   "discount": 0.9493011133,
+   "expiry": "2027-12-31",
+   "forward": 7731.982245,
+   "median_half_spread_vp": 0.0343458425,
+   "n_quotes": 60,
+   "q": 0.01061697005,
+   "r": 0.05160508401
+  },
+  {
+   "T_days": 388.7291667,
+   "atm_skew_essvi": -0.3287786097,
+   "atm_vol_essvi": 17.21810736,
+   "atm_vol_mid_quotes": 17.23358408,
+   "atm_vol_svi_cal": 17.22137351,
+   "carry_method": "parity_regression",
+   "discount": 0.9463249143,
+   "expiry": "2028-01-21",
+   "forward": 7755.470135,
+   "median_half_spread_vp": 0.07164154419,
+   "n_quotes": 136,
+   "q": 0.01015120757,
+   "r": 0.05180161164
+  }
+ ],
+ "universe": {
+  "T_days_max": 388.7291667,
+  "T_days_min": 11.0,
+  "fetched_at": "2026-12-29T09:51:51Z",
+  "median_half_spread_vp": 0.04721948376,
+  "n_bid_iv_floor": 0,
+  "n_clean": 5413,
+  "n_dropped_no_ask_iv": 0,
+  "n_expiries": 18,
+  "n_raw": 6292,
+  "n_two_sided": 6292,
+  "n_universe": 2986,
+  "near_atm_two_sided_share": 1.0,
+  "quote_time": null,
+  "source": "yfinance",
+  "t_origin": "2026-12-28T16:00:00-05:00",
+  "t_origin_basis": "session close 16:00 ET",
+  "universe_filters": {
+   "K_over_F": [
+    0.7,
+    1.3
+   ],
+   "max_T_years": 2.0,
+   "mid_iv_range": [
+    0.01,
+    2.0
+   ],
+   "min_T_days": 7,
+   "min_mid_price": 0.5,
+   "note": "identical to JointCalibrator.spx_surface_full; 0-6 DTE expiries are excluded, as in the calibrator",
+   "otm_vs_parity_forward": true
+  }
+ }
+}
