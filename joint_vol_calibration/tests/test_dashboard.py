@@ -4027,9 +4027,13 @@ def test_risk_delta_grid_is_the_otm_options_forward_delta(dash, pages):
         n_call += r.log_moneyness >= 0
     assert n_put
     assert n_call
-    # the 30-day, 30%-OTM put: a small negative delta, never the +0.99 the grid showed
+    # the 30-day, 30%-OTM put: a small negative delta, never the +0.99 the grid showed.
+    # deep_put["T"], not deep_put.T, which is the row's transpose: the helper read no T,
+    # left the stored e^{-qT} on, and with a negative q (2026-12-17's fit, q = -0.089)
+    # the spot delta 1.0037 read as a put delta of +0.0037.
     deep_put = g[(g["T_days"] == 30) & (g["log_moneyness"].round(2) == -0.30)].iloc[0]
-    assert dash.otm_forward_delta(deep_put.delta, deep_put.q, deep_put.T, deep_put.log_moneyness) < 0
+    assert dash.otm_forward_delta(deep_put["delta"], deep_put["q"], deep_put["T"],
+                                  deep_put["log_moneyness"]) < 0
     assert float(rows["30d"][0].replace("−", "-")) <= 0          # '−0.01' or '0.00', never '+0.99'
 
 
@@ -4353,7 +4357,10 @@ def test_a_calibration_smile_without_quotes_says_why_and_keeps_its_own_height(da
     """A simulated next session fitted an expiry its surface held no quotes for: that
     smile panel drew the Heston line alone, with no legend or note, and its row
     stretched it 108-157 px below its content (interact.mjs). It now says why it
-    has no quotes, and the smile grid aligns its panels to the top."""
+    has no quotes, and the smile grid aligns its panels to the top. The surface's
+    quotes at the fit's first anchor expiry are taken away; a session whose surface
+    lists none there already (the simulation of 2026-12-16 replays a Cboe book that
+    lists no 2026-12-30 expiry) is that case as it is."""
     first = dash.load_page2()["anchors_by_expiry"][0]["expiry"]
     real = dash.artifacts.load_surface
 
@@ -4362,7 +4369,6 @@ def test_a_calibration_smile_without_quotes_says_why_and_keeps_its_own_height(da
         if surf.get("state") != "ok":
             return surf
         res = surf["residuals"]
-        assert (res["expiry"] == first).any(), "the fit's first anchor expiry has no quotes already"
         return {**surf, "residuals": res[res["expiry"] != first]}
     monkeypatch.setattr(dash.artifacts, "load_surface", without_first_anchor)
     html = dash.app.test_client().get("/calibration").get_data(as_text=True)
@@ -9981,6 +9987,12 @@ def _assert_vx_changes_add_up(html: str, con: sqlite3.Connection) -> int:
         want = dict(con.execute("SELECT date, COALESCE(settle, close) FROM vix_futures_daily "
                                 "WHERE expiry_date = ? AND date IN (?, ?)", (expiry, last, prev)).fetchall())
         assert _dec(new) == Decimal(f"{want[last]:.4f}"), (expiry, new)
+        if prev not in want:
+            # a contract Cboe listed on the newest session (2027-09 the day after the
+            # 2026-12 contract's final settlement) has no earlier settlement: the row
+            # prints a dash, never a number, for it and for the change
+            assert (old, chg) == ("—", "—"), (expiry, old, chg)
+            continue
         assert _dec(old) == Decimal(f"{want[prev]:.4f}"), (expiry, old)
         assert _dec(chg) == _dec(new) - _dec(old), (month, new, old, chg)
         n += 1
@@ -10359,7 +10371,7 @@ def test_model_risk_history_ends_with_todays_value_and_uses_todays_limits(dash, 
             assert m["history"]["last"] == pytest.approx(m["num"], abs=1e-12), m["check"]
         lim = dash.MONITOR_LIMITS[m["limits_key"]]
         size = abs if m["key"] == "vix_rep_gap" else float
-        if m["key"] == "vix_rep_gap" and m["status"] == "info":   # a gap not on a closing book
+        if m["key"] == "vix_rep_gap" and not m["limits_apply"]:   # a gap not on a closing book
             assert {x["status"] for x in m["history"]["dots"]} == {"info"}
             continue
         assert [x["status"] for x in m["history"]["dots"]] == [dash._rag(size(x["value"]), lim)
@@ -10435,7 +10447,11 @@ def test_model_risk_bullets_hold_in_every_chain_view(dash, chain_view, tmp_path)
         monitors = dash.load_model_risk()["monitors"]
     assert _check_bullets(dash, chain_view["pages"]["/model-risk"], monitors) >= 9
     rep = next(m for m in monitors if m["key"] == "vix_rep_gap")
-    assert rep["limits_apply"] is (rep["status"] != "info")
+    # the limits apply on a closing book only, also when today has no gap (status na)
+    newest = dash.artifacts.surface_sessions(chain_view["data"])[-1]
+    closing = _book_by_clock(_chain_of(chain_view["data"], newest), newest) == dash.desk_surface.BOOK_CLOSING
+    assert rep["limits_apply"] is closing
+    assert (rep["status"] == "info") is (not closing and rep["num"] is not None)
 
 
 def test_model_risk_values_link_to_their_evidence_and_the_evidence_links_back(dash, pages):
@@ -13202,7 +13218,7 @@ def test_model_risk_vix_gap_history_keeps_the_sign(dash):
             gaps[p.parent.name] = float(g)
     for dot in h["dots"]:
         assert dot["value"] == pytest.approx(gaps[dot["session"]], abs=1e-12)
-        assert dot["status"] == ("info" if row["status"] == "info" else dash.desk_monitor.rag(
+        assert dot["status"] == ("info" if not row["limits_apply"] else dash.desk_monitor.rag(
             abs(dot["value"]), dash.MONITOR_LIMITS["vix_rep_gap"]))
     if any(dot["value"] < 0 for dot in h["dots"]):
         assert "−" in h["range"]

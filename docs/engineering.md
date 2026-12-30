@@ -158,6 +158,8 @@ certifi was bumped to 2026.10.18 on 2026-11-01 (requirements.txt floors it) and 
 
 On 2026-12-10 the gate's own run found new filelock and soupsieve advisories the allowlist did not cover; filelock 4.3.0 and soupsieve 4.1.3 fixed them and their entries were removed. The same week's lock recompile (the Dependabot updates) took pillow 13.0.0 and setuptools 84.2.1, which clear every remaining entry, so the allowlist is empty.
 
+On 2026-12-22 the gate found GHSA-rr9w-vmjp-9cg9 (CVE-2026-137940) in pillow 13.0.0, an ImageMath divide/modulo crash with no fixed release yet. Nothing here imports PIL or calls ImageMath (Pillow is matplotlib's dependency, used only to write the repo's own figures), so it has a dated allowlist entry until 2027-03-22; the fix is a pin bump once Pillow releases one.
+
 ## Licences
 
 **Runtime (Python).** C23 added `arch` (NCSA; it installs `statsmodels`, BSD-3) for the bootstrap, SPA/StepM and the

@@ -8082,9 +8082,11 @@ def load_model_risk() -> dict[str, Any]:
             + (f" History and rank: {desk_surface.BOOK_SESSIONS[rep_book]} only." if rep_book else "")
             + on_book,
             history=rep_hist, two_sided=True, chain=surf_key,
-            **({} if closing or today["rep_gap"] is None else
-               {"status": "info", "limits_apply": False,
-                "limits_text": "limits apply to a closing book’s gap only"}))
+            # off a closing book the limits colour neither today's gap nor the history's
+            # dots, also on a session with no gap today (its status is then na)
+            **({} if closing else
+               {"limits_apply": False, "limits_text": "limits apply to a closing book’s gap only",
+                **({} if today["rep_gap"] is None else {"status": "info"})}))
         cert = (((surf.get("surface") or {}).get("surfaces") or {}).get("svi_cal") or {}).get(
             "arbitrage_free_certified")
         add(INV_SURFACE, "SVI-cal surface carries its butterfly and calendar certificates", None,

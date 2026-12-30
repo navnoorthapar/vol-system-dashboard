@@ -1,5 +1,12 @@
 {
   "schema": "pip_audit_allowlist/1",
   "about": "Reviewed exceptions to the pip-audit gate (scripts/ci/pip_audit_gate.py, tests.yml `audit`). Each entry: id (the advisory id or any alias, e.g. a CVE), package, reason (why it does not apply here or cannot be fixed yet), expires (YYYY-MM-DD, at most 180 days ahead). An expired or malformed entry fails the gate; the fix is a pin bump or a renewed, re-reasoned entry.",
-  "entries": []
+  "entries": [
+    {
+      "id": "GHSA-rr9w-vmjp-9cg9",
+      "package": "pillow",
+      "reason": "ImageMath integer divide/modulo of INT32_MIN by -1 crashes the process (CVE-2026-137940); no Pillow release fixes it yet (13.0.0 is the newest on PyPI). Pillow is only matplotlib's dependency here: nothing in the repo imports PIL, opens or decodes an image, or calls ImageMath; matplotlib only writes the repo's own figures. Remove this entry and bump the pin when a fixed release is out.",
+      "expires": "2027-03-22"
+    }
+  ]
 }
