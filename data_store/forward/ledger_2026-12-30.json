@@ -1,0 +1,454 @@
+{
+ "actions": [
+  {
+   "action": "hold",
+   "id": "s1:2026-12-21:SPXW:2027-01-20:7375",
+   "sleeve": "s1"
+  },
+  {
+   "action": "hold",
+   "id": "s1c:2026-12-21:SPXW:2027-01-20:7375",
+   "sleeve": "s1c"
+  },
+  {
+   "action": "hold",
+   "id": "s2:2026-12-28:SPXW:2027-01-27:7440",
+   "sleeve": "s2"
+  },
+  {
+   "action": "hold",
+   "id": "s4:2026-12-07:SPXW:2027-01-06:7275",
+   "sleeve": "s4"
+  }
+ ],
+ "closed": [],
+ "inputs": {
+  "beta": 0.82,
+  "book": {
+   "extra_expiries": [
+    "2027-01-06",
+    "2027-01-20",
+    "2027-01-27"
+   ],
+   "extra_expiries_failed": [],
+   "fetched_at": "2026-12-31T09:43:24Z",
+   "near_atm_two_sided_share": 0.9983471074,
+   "rows": 8769,
+   "source": "yahoo",
+   "symbol": "^SPX"
+  },
+  "chain_expiries": 21,
+  "chain_rows_two_sided": 7381,
+  "chain_sha256": "03e91a11fb048cc5e9e52f786a20831f5a323a252cb9575b9ed179f7ddbf94d5",
+  "open_expiries_not_in_book": [],
+  "quote_after_close": null,
+  "quote_time": null,
+  "r_ref": 0.04404090338,
+  "spot": 7331.439941,
+  "t_origin": null
+ },
+ "positions": [
+  {
+   "contract": {
+    "expiry": "2027-01-20",
+    "root": "SPXW",
+    "settlement": "PM",
+    "strike": 7375.0
+   },
+   "contracts_per_1m": 5,
+   "direction": 1,
+   "entry": {
+    "ask": 222.5,
+    "bid": 220.7,
+    "call": {
+     "ask": 100.7,
+     "bid": 99.8,
+     "mid": 100.25
+    },
+    "days_to_expiry": 30,
+    "delta_F": -0.0456131872,
+    "forward": 7353.848442,
+    "iv_mid": 0.131493553,
+    "price_exec": 222.5,
+    "price_mid": 221.6,
+    "put": {
+     "ask": 121.8,
+     "bid": 120.9,
+     "mid": 121.35
+    },
+    "session": "2026-12-21"
+   },
+   "hedge": {
+    "forward": 7313.495744,
+    "pnl": 10801.42351,
+    "units": 0.2084995501
+   },
+   "id": "s1:2026-12-21:SPXW:2027-01-20:7375",
+   "k_mult": null,
+   "kelly": 0.1200521312,
+   "kelly_base": 0.1200521312,
+   "mark": {
+    "T": 0.05753424658,
+    "ask": 182.6,
+    "bid": 181.2,
+    "call": {
+     "ask": 60.6,
+     "bid": 59.9,
+     "mid": 60.25
+    },
+    "close_value_exec": 181.2,
+    "commission": 6.5,
+    "delta_F": -0.2084995501,
+    "forward": 7313.495744,
+    "iv_mid": 0.1247866108,
+    "mid": 181.9,
+    "model_minus_mid": 13.86641756,
+    "model_sigma": 0.1350340424,
+    "model_value": 195.7664176,
+    "pnl_exec": -20650.0,
+    "pnl_exec_per_straddle": -4130.0,
+    "pnl_mid": -19850.0,
+    "pnl_mid_per_straddle": -3970.0,
+    "put": {
+     "ask": 122.0,
+     "bid": 121.3,
+     "mid": 121.65
+    },
+    "session": "2026-12-30",
+    "status": "marked"
+   },
+   "sessions_marked": 5,
+   "sessions_unmarked": 0,
+   "sleeve": "s1"
+  },
+  {
+   "contract": {
+    "expiry": "2027-01-20",
+    "root": "SPXW",
+    "settlement": "PM",
+    "strike": 7375.0
+   },
+   "contracts_per_1m": 3,
+   "direction": -1,
+   "entry": {
+    "ask": 222.5,
+    "bid": 220.7,
+    "call": {
+     "ask": 100.7,
+     "bid": 99.8,
+     "mid": 100.25
+    },
+    "days_to_expiry": 30,
+    "delta_F": -0.0456131872,
+    "forward": 7353.848442,
+    "iv_mid": 0.131493553,
+    "price_exec": 220.7,
+    "price_mid": 221.6,
+    "put": {
+     "ask": 121.8,
+     "bid": 120.9,
+     "mid": 121.35
+    },
+    "session": "2026-12-21"
+   },
+   "hedge": {
+    "forward": 7313.495744,
+    "pnl": -6480.854107,
+    "units": -0.2084995501
+   },
+   "id": "s1c:2026-12-21:SPXW:2027-01-20:7375",
+   "k_mult": 0.7092527735,
+   "kelly": 0.085147307,
+   "kelly_base": 0.1200521312,
+   "mark": {
+    "T": 0.05753424658,
+    "ask": 182.6,
+    "bid": 181.2,
+    "call": {
+     "ask": 60.6,
+     "bid": 59.9,
+     "mid": 60.25
+    },
+    "close_value_exec": 182.6,
+    "commission": 3.9,
+    "delta_F": -0.2084995501,
+    "forward": 7313.495744,
+    "iv_mid": 0.1247866108,
+    "mid": 181.9,
+    "model_minus_mid": 13.86641756,
+    "model_sigma": 0.1350340424,
+    "model_value": 195.7664176,
+    "pnl_exec": 11430.0,
+    "pnl_exec_per_straddle": 3810.0,
+    "pnl_mid": 11910.0,
+    "pnl_mid_per_straddle": 3970.0,
+    "put": {
+     "ask": 122.0,
+     "bid": 121.3,
+     "mid": 121.65
+    },
+    "session": "2026-12-30",
+    "status": "marked"
+   },
+   "sessions_marked": 5,
+   "sessions_unmarked": 0,
+   "sleeve": "s1c"
+  },
+  {
+   "contract": {
+    "expiry": "2027-01-27",
+    "root": "SPXW",
+    "settlement": "PM",
+    "strike": 7440.0
+   },
+   "contracts_per_1m": 3,
+   "direction": -1,
+   "entry": {
+    "ask": 203.6,
+    "bid": 202.0,
+    "call": {
+     "ask": 100.1,
+     "bid": 99.4,
+     "mid": 99.75
+    },
+    "days_to_expiry": 30,
+    "delta_F": 0.003310288662,
+    "forward": 7436.687762,
+    "iv_mid": 0.1196271281,
+    "price_exec": 202.0,
+    "price_mid": 202.8,
+    "put": {
+     "ask": 103.5,
+     "bid": 102.6,
+     "mid": 103.05
+    },
+    "session": "2026-12-28"
+   },
+   "hedge": {
+    "forward": 7318.722209,
+    "pnl": 1529.31085,
+    "units": -0.361028545
+   },
+   "id": "s2:2026-12-28:SPXW:2027-01-27:7440",
+   "k_mult": null,
+   "kelly": 0.06863027059,
+   "kelly_base": 0.06863027059,
+   "mark": {
+    "T": 0.07671232877,
+    "ask": 221.7,
+    "bid": 220.1,
+    "call": {
+     "ask": 50.4,
+     "bid": 49.6,
+     "mid": 50.0
+    },
+    "close_value_exec": 221.7,
+    "commission": 3.9,
+    "delta_F": -0.361028545,
+    "forward": 7318.722209,
+    "iv_mid": 0.1217032988,
+    "mid": 220.9,
+    "model_minus_mid": 23.03296003,
+    "model_sigma": 0.1374465602,
+    "model_value": 243.93296,
+    "pnl_exec": -5910.0,
+    "pnl_exec_per_straddle": -1970.0,
+    "pnl_mid": -5430.0,
+    "pnl_mid_per_straddle": -1810.0,
+    "put": {
+     "ask": 171.3,
+     "bid": 170.5,
+     "mid": 170.9
+    },
+    "session": "2026-12-30",
+    "status": "marked"
+   },
+   "sessions_marked": 2,
+   "sessions_unmarked": 0,
+   "sleeve": "s2"
+  },
+  {
+   "contract": {
+    "expiry": "2027-01-06",
+    "root": "SPXW",
+    "settlement": "PM",
+    "strike": 7275.0
+   },
+   "contracts_per_1m": 6,
+   "direction": 1,
+   "entry": {
+    "ask": 291.6,
+    "bid": 289.8,
+    "call": {
+     "ask": 144.5,
+     "bid": 143.6,
+     "mid": 144.05
+    },
+    "days_to_expiry": 30,
+    "delta_F": 0.01431044228,
+    "forward": 7272.390797,
+    "iv_mid": 0.1753496412,
+    "price_exec": 291.6,
+    "price_mid": 290.7,
+    "put": {
+     "ask": 147.1,
+     "bid": 146.2,
+     "mid": 146.65
+    },
+    "session": "2026-12-07"
+   },
+   "hedge": {
+    "forward": 7303.423251,
+    "pnl": 152406.3188,
+    "units": -0.1784365967
+   },
+   "id": "s4:2026-12-07:SPXW:2027-01-06:7275",
+   "k_mult": 1.0,
+   "kelly": 0.2,
+   "kelly_base": 0.2,
+   "mark": {
+    "T": 0.01917808219,
+    "ask": 107.4,
+    "bid": 106.6,
+    "call": {
+     "ask": 67.9,
+     "bid": 67.5,
+     "mid": 67.7
+    },
+    "close_value_exec": 106.6,
+    "commission": 7.8,
+    "delta_F": 0.1784365967,
+    "forward": 7303.423251,
+    "iv_mid": 0.1299210129,
+    "mid": 107.0,
+    "model_minus_mid": -6.718261796,
+    "model_sigma": 0.12136,
+    "model_value": 100.2817382,
+    "pnl_exec": -111000.0,
+    "pnl_exec_per_straddle": -18500.0,
+    "pnl_mid": -110220.0,
+    "pnl_mid_per_straddle": -18370.0,
+    "put": {
+     "ask": 39.5,
+     "bid": 39.1,
+     "mid": 39.3
+    },
+    "session": "2026-12-30",
+    "status": "marked"
+   },
+   "sessions_marked": 10,
+   "sessions_unmarked": 0,
+   "sleeve": "s4"
+  }
+ ],
+ "previous": {
+  "session": "2026-12-29",
+  "sha256": "5477686e2dc67e329e477c32899d2d757487f06a1b4e77d404c88164d32f80b9"
+ },
+ "schema": "forward_ledger/1",
+ "session": "2026-12-30",
+ "signals": {
+  "s1": {
+   "k_mult": null,
+   "kelly": 0.1200521312,
+   "kelly_base": 0.1200521312,
+   "position": 1,
+   "straddle_direction": 1
+  },
+  "s1c": {
+   "k_mult": 0.7454122043,
+   "kelly": 0.08948832372,
+   "kelly_base": 0.1200521312,
+   "position": -1,
+   "straddle_direction": -1
+  },
+  "s2": {
+   "k_mult": null,
+   "kelly": 0.06863027059,
+   "kelly_base": 0.06863027059,
+   "position": -1,
+   "straddle_direction": -1
+  },
+  "s3": {
+   "k_mult": 1.0,
+   "kelly": 0.0,
+   "kelly_base": 0.0,
+   "position": 0,
+   "straddle_direction": 0
+  },
+  "s4": {
+   "k_mult": 1.0,
+   "kelly": 0.1746071759,
+   "kelly_base": 0.1746071759,
+   "position": 1,
+   "straddle_direction": 1
+  }
+ },
+ "summary": {
+  "s1": {
+   "n_closed": 3,
+   "n_opened": 4,
+   "open_id": "s1:2026-12-21:SPXW:2027-01-20:7375",
+   "open_pnl_exec": -20650.0,
+   "open_pnl_mid": -19850.0,
+   "open_reason_code": null,
+   "open_status": "marked",
+   "realised_hedge_pnl": -24382.9892,
+   "realised_pnl_exec": -22760.0,
+   "realised_pnl_mid": -16355.0,
+   "realised_pnl_net": -22793.8
+  },
+  "s1c": {
+   "n_closed": 3,
+   "n_opened": 4,
+   "open_id": "s1c:2026-12-21:SPXW:2027-01-20:7375",
+   "open_pnl_exec": 11430.0,
+   "open_pnl_mid": 11910.0,
+   "open_reason_code": null,
+   "open_status": "marked",
+   "realised_hedge_pnl": 5482.821495,
+   "realised_pnl_exec": -26060.0,
+   "realised_pnl_mid": -23060.0,
+   "realised_pnl_net": -26083.4
+  },
+  "s2": {
+   "n_closed": 0,
+   "n_opened": 1,
+   "open_id": "s2:2026-12-28:SPXW:2027-01-27:7440",
+   "open_pnl_exec": -5910.0,
+   "open_pnl_mid": -5430.0,
+   "open_reason_code": null,
+   "open_status": "marked",
+   "realised_hedge_pnl": 0.0,
+   "realised_pnl_exec": 0.0,
+   "realised_pnl_mid": 0.0,
+   "realised_pnl_net": 0.0
+  },
+  "s3": {
+   "n_closed": 0,
+   "n_opened": 0,
+   "open_id": null,
+   "open_pnl_exec": null,
+   "open_pnl_mid": null,
+   "open_reason_code": null,
+   "open_status": null,
+   "realised_hedge_pnl": 0.0,
+   "realised_pnl_exec": 0.0,
+   "realised_pnl_mid": 0.0,
+   "realised_pnl_net": 0.0
+  },
+  "s4": {
+   "n_closed": 1,
+   "n_opened": 2,
+   "open_id": "s4:2026-12-07:SPXW:2027-01-06:7275",
+   "open_pnl_exec": -111000.0,
+   "open_pnl_mid": -110220.0,
+   "open_reason_code": null,
+   "open_status": "marked",
+   "realised_hedge_pnl": -871.1220823,
+   "realised_pnl_exec": 22680.0,
+   "realised_pnl_mid": 24150.0,
+   "realised_pnl_net": 22664.4
+  }
+ }
+}
