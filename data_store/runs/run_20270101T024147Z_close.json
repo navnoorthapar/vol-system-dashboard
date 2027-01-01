@@ -1,0 +1,60 @@
+{
+  "artifacts": {},
+  "backfill": null,
+  "calibration": null,
+  "capture": {
+    "captures": {
+      "SPX": {
+        "reason": "HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json",
+        "status": "failed"
+      },
+      "VIX": {
+        "reason": "HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json",
+        "status": "failed"
+      }
+    },
+    "reason": "SPX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json); VIX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json)",
+    "session": "2026-12-31",
+    "status": "failed"
+  },
+  "complete": true,
+  "errors": [],
+  "exit_code": 0,
+  "expected_session": "2026-12-31",
+  "forward_ledger": null,
+  "freeze": null,
+  "github": {
+    "event": "schedule",
+    "ref": "refs/heads/main",
+    "run_attempt": "1",
+    "run_id": "53077290952",
+    "sha": "4bcd8cb9cf58c1bfdb656b3a9f6b079b2df1a73d"
+  },
+  "headline_calibration": {
+    "age_sessions": 1,
+    "session": "2026-12-30"
+  },
+  "publish_blockers": [],
+  "publishable": false,
+  "run_utc": "2027-01-01T02:41:47+00:00",
+  "schema": "run_ledger/1",
+  "session": "2026-12-31",
+  "slot": "close",
+  "steps": [
+    "market",
+    "labels",
+    "closebook"
+  ],
+  "timings_s": {
+    "capture": 0.2,
+    "labels": 1.5,
+    "market": 2.4,
+    "persist": 0.2,
+    "restore": 8.9,
+    "total": 13.6
+  },
+  "warnings": [
+    "Cboe chain capture failed: SPX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_SPX.json); VIX failed (HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/options/_VIX.json)",
+    "1 VIX-family print(s) differ between Cboe and Yahoo by more than 0.25 pts; Cboe's values are stored (2026-02-06 ^VIX Cboe 17.76 vs Yahoo 20.37)"
+  ]
+}
